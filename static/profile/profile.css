@@ -960,3 +960,51 @@ body {
         padding: 0 var(--spacing-md);
     }
 }
+
+/* Phones: stack the sidebar, make the tabs a scrollable row, one form column */
+@media (max-width: 600px) {
+    .main-content {
+        gap: 16px;
+        margin-top: 16px;
+    }
+    .sidebar {
+        flex-direction: column;
+        align-items: stretch;
+        min-width: 0;
+        max-width: 100%;
+        padding: 20px 16px;
+    }
+    .profile-summary {
+        margin-right: 0;
+        margin-bottom: 16px;
+    }
+    .sidebar-nav {
+        flex-direction: row;
+        width: 100%;
+        gap: 8px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .sidebar-nav .nav-item {
+        flex: 1 1 0;
+        text-align: center;
+        font-size: 0.9rem;
+        line-height: 1.3;
+        padding: 8px 6px;
+    }
+    .content-area {
+        padding: 20px 16px;
+    }
+    .content-title {
+        font-size: 1.4rem;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+        width: 100%;
+        min-width: 0;
+    }
+}
