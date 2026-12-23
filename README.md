@@ -117,7 +117,7 @@ Without any email settings, the email with the link is printed in the terminal d
 python manage.py test mock cv
 ```
 
-195 tests cover authentication, Google sign-in, password reset, rate limiting, round templates, interview plan generation (Gemini mocked), the interview flow, follow-up questions and their limits, answer evaluation and parsing, skill ratings and STAR checks, round scores and verdict rules, the committee summary, hints and their penalty, the interview page, the profile API and uploads.
+212 tests cover authentication, Google sign-in, password reset, rate limiting, round templates, interview plan generation (Gemini mocked), the interview flow, follow-up questions and their limits, answer evaluation and parsing, skill ratings and STAR checks, round scores and verdict rules, the committee summary, hints and their penalty, the interview page, the profile API and uploads.
 
 ## CI/CD
 
@@ -139,6 +139,7 @@ mock/               main app, divided into areas
   ai/               everything that talks to Gemini or speech recognition
   coding/           coding problems and languages
   pages/            public pages and the contact form
+  backoffice/       the admin site at /admin/
   core/             health check, request IDs, security headers, email, static files
   models/           database tables
   templates/        HTML, in the same areas

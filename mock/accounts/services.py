@@ -19,10 +19,6 @@ def get_profile(user):
     return profile
 
 
-def login_rate_key(request, email):
-    return f"login-fail:{request.META.get('REMOTE_ADDR', 'unknown')}:{email.strip().lower()}"
-
-
 def safe_next(request, url):
     """The page to return to after login, or '' unless it is a page of this site."""
     if url and url_has_allowed_host_and_scheme(url, {request.get_host()}, require_https=request.is_secure()):

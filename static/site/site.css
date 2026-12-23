@@ -143,9 +143,6 @@ tbody th { color: var(--ink); font-weight: 600; white-space: nowrap; }
 .form-checkbox input { width: 1.2rem; height: 1.2rem; accent-color: var(--primary-color); flex: none; }
 .form-checkbox label { margin: 0; font-weight: 400; }
 .error-message { color: #b91c1c; font-size: 0.92rem; }
-.form-status { margin-top: 0.9rem; font-weight: 600; }
-.form-status.success { color: var(--accent); }
-.form-status.error { color: #b91c1c; }
 .map { width: 100%; height: 320px; margin-top: 1.5rem; border: 1px solid var(--border-color); border-radius: 0.75rem; }
 
 /* Last call on a page */
@@ -153,10 +150,6 @@ tbody th { color: var(--ink); font-weight: 600; white-space: nowrap; }
 .last .wrap { padding-block: clamp(2.8rem, 2rem + 3vw, 4.5rem); }
 .last h2 { color: #fff; }
 .last p { margin-top: 0.7rem; }
-
-.notice { background: var(--accent-soft); color: #064e36; }
-.notice.error { background: #fdecec; color: #8f1616; }
-.notice .wrap { padding-block: 0.8rem; font-weight: 600; }
 
 @media (max-width: 639px) {
     th, td { padding: 0.7rem 0.4rem; }

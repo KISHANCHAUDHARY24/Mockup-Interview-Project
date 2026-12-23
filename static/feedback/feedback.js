@@ -336,7 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
             buildPDF().save('interview_feedback.pdf');
         } catch (error) {
             console.error('PDF download failed:', error);
-            alert('The PDF could not be created. Check your connection and reload the page.');
+            showPopup('The PDF could not be created. Check your connection and reload the page.', true);
         }
     });
 });

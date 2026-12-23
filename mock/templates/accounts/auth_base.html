@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="{% static 'site/theme.css' %}">
 </head>
 <body class="auth-page">
+{% include 'site/popups.html' with errors=form.non_field_errors %}
 
 {% include 'site/auth_top.html' %}
 

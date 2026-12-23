@@ -15,7 +15,6 @@
 .cv-box .btn { min-height: 44px; }
 .cv-box .btn:disabled { opacity: 0.6; cursor: default; }
 .cv-status { min-height: 1.5em; margin: 0.5rem 0; font-size: 0.92rem; color: #0b5a40; }
-.cv-status.error { color: #b91c1c; }
 .cv-advert { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid #ecd5c6; }
 
 /* CV part of the report */

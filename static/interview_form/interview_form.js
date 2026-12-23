@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!jobRole || !roleTrack || !industry || !experienceLevel || !interviewType) {
             e.preventDefault();
-            alert('Please fill in all required fields.');
+            showPopup('Please fill in all required fields.', true);
             return;
         }
         // Let the form submit normally to the backend

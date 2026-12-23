@@ -47,13 +47,13 @@ CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.getenv('DJANGO_CSRF_TRUSTED_ORIGIN
 # Application definition
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
+    'mock',     # before the admin, so mock/templates/admin/ replaces Django's own files
+    'mock.backoffice.apps.BackofficeConfig',    # django.contrib.admin with our dashboard and login limit
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'mock',
     'cv',
 ]
 

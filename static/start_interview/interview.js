@@ -24,13 +24,15 @@
         $('announcer').textContent = text;
     }
 
-    function showError(message, canReload = false) {
-        $('error-text').textContent = message;
-        $('retry-load').hidden = !canReload;
-        $('error').hidden = false;
+    let closeError = () => {};
+
+    function showError(message) {
+        closeError();
+        closeError = showPopup(message, true);
     }
 
     function clearError() {
+        closeError();
         $('error').hidden = true;
     }
 
@@ -269,7 +271,9 @@
             else show(data);
         } catch (error) {
             $('question-panel').hidden = true;
-            showError(error.message, true);
+            // Without a question there is nothing to do but try again, so this message stays.
+            $('error-text').textContent = error.message;
+            $('error').hidden = false;
         }
     }
 

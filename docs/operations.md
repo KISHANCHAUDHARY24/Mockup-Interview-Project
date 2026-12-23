@@ -11,9 +11,38 @@ which is why they must work with the old version too (see CONTRIBUTING.md).
 
 ## Health check
 
-`/healthz/` answers 200 when the app and the database work, otherwise 503. In Render, set it under
-Settings, Health Checks, Health Check Path. Render then only switches to a new version that works.
-A free monitoring service can call the same address and email you when the website is down.
+`/healthz/` answers 200 when the app and the database work, otherwise 503. Open it by hand after a release.
+
+**On the free plans, don't let any service call `/healthz/` regularly.** Each call wakes the Neon database, which only
+sleeps after 5 minutes without queries. Always awake, it would use up its free monthly compute hours. Use `/faq/`
+instead, which needs no database, also as Health Check Path in Render (Settings, Health Checks). With a paid database,
+use `/healthz/` for both.
+
+## Keep the website awake on Render's free plan
+
+Render stops a free website after 15 minutes without visitors, and the next visitor waits while it starts. A free
+monitor, such as UptimeRobot, that opens `/faq/` every 5 minutes prevents this and also reports when the site is down.
+The 750 free hours a month are enough for one website that never sleeps, not for two. A paid instance never sleeps.
+
+## The admin site
+
+`/admin/` shows a dashboard, the users, the contact messages and the finished interviews. Create an admin account with
+`python manage.py createsuperuser`. Render's free plan has no terminal, so for the live site run it on your own computer
+against the live database, in PowerShell:
+
+```powershell
+$env:DATABASE_URL = Read-Host "Neon connection string"
+venv\Scripts\python.exe manage.py createsuperuser
+Remove-Item Env:DATABASE_URL
+```
+
+The last line matters: without it, everything else you run in that window also works on the live database.
+
+- Use a long password that you use nowhere else. After 5 wrong ones the login is blocked for 15 minutes.
+- Give a helper their own account with "Staff status" and only the permissions they need, never "Superuser".
+- To block a user, untick "Active". They are logged out at once.
+- Interview answers are private and hidden. Only a superuser can open them, and each time is saved in the history of
+  that interview. Do it only when a user asks for help.
 
 ## Find the cause of a problem
 

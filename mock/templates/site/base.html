@@ -22,10 +22,8 @@
     <link rel="stylesheet" href="{% static 'site/site.css' %}">
 </head>
 <body>
+{% include 'site/popups.html' %}
 {% include 'site/nav.html' %}
-{% for message in messages %}
-<div class="notice{% if 'error' in message.tags %} error{% endif %}" role="status"><div class="wrap">{{ message }}</div></div>
-{% endfor %}
 <main>
 {% block content %}{% endblock %}
 {% block last %}

@@ -23,6 +23,7 @@
     <script src="{% static 'start_interview/interview.js' %}" defer></script>
 </head>
 <body data-interview-url="{% url 'interview_start' %}" data-hint-url="{% url 'interview_hint' %}" data-feedback-url="{% url 'feedback' %}" data-home-url="{% url 'landing' %}" data-code-worker-url="{% static 'start_interview/code-worker.js' %}">
+    {% include 'site/popups.html' %}
     {% csrf_token %}
     <svg hidden>
         <symbol id="icon-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5V8h4.5"/></symbol>
@@ -197,7 +198,7 @@
 
             <div id="error" class="error" role="alert" hidden>
                 <p id="error-text"></p>
-                <button type="button" id="retry-load" class="btn btn-outline" hidden>Try again</button>
+                <button type="button" id="retry-load" class="btn btn-outline">Try again</button>
             </div>
         </section>
     </main>

@@ -35,12 +35,13 @@ mock/                       the main app
     problems.py             choosing a problem and what the browser may see
     languages.py            test programs for Java, C, C++, C# and PHP
   pages/                    public pages and the contact form
+  backoffice/               the admin site at /admin/: login limit, dashboard, one file per area
   core/                     health check, request IDs, security headers, email, static files
   models/                   database tables, one file per area
   templates/                HTML, in the same areas, plus `site` for shared parts
   tests/                    one file per topic; support.py has shared helpers
 cv/                         interview from a CV and a job advert
-static/                     CSS, JavaScript and images, one folder per page
+static/                     CSS, JavaScript and images, one folder per page; `site/popup.js` is the one popup message
 docs/                       these documents
 ```
 
@@ -58,6 +59,8 @@ flowchart TD
     accounts & interviews & pages & cv & ai --> models
     cv --> limits["interviews: limits"]
     accounts & interviews --> core
+    backoffice --> accounts
+    backoffice --> models
 ```
 
 `plans.py` and `scoring.py` are plain rules without web or database code, so `ai` may use them. Nothing else in

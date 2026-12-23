@@ -1,0 +1,7 @@
+{% load static %}{# First thing in the body of every page. `errors` is optional: more messages to show, as errors. #}
+<link rel="stylesheet" href="{% static 'site/popup.css' %}">
+<div class="popups" id="popups">
+{% for message in messages %}<div class="popup{% if 'error' in message.tags %} error{% endif %}" role="alert"><p>{{ message }}</p></div>
+{% endfor %}{% for error in errors %}<div class="popup error" role="alert"><p>{{ error }}</p></div>
+{% endfor %}</div>
+<script src="{% static 'site/popup.js' %}"></script>

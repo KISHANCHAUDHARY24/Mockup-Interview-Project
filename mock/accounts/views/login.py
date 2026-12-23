@@ -5,7 +5,6 @@ import dns.resolver
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
-from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email as django_validate_email
 from django.db import transaction
@@ -14,15 +13,14 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.http import urlencode
 
+from mock.accounts import login_limit
 from mock.accounts.forms import LoginForm, SignupForm
-from mock.accounts.services import auth_context, link_google, login_rate_key
+from mock.accounts.services import auth_context, link_google
 from mock.core.http import is_ajax
 from mock.models import UserProfile
 
 logger = logging.getLogger(__name__)
 
-LOGIN_MAX_FAILURES = 5        # failed logins allowed per IP + email ...
-LOGIN_LOCKOUT_SECONDS = 15 * 60   # ... within this window
 REMEMBER_ME_SECONDS = 30 * 24 * 60 * 60
 
 
@@ -80,10 +78,10 @@ def login_view(request):
 
     if request.method == 'POST':
         form = LoginForm(request.POST)
-        rate_key = login_rate_key(request, request.POST.get('email', ''))
+        typed_email = request.POST.get('email', '')
 
-        if cache.get(rate_key, 0) >= LOGIN_MAX_FAILURES:
-            error_message = 'Too many failed login attempts. Please try again in 15 minutes.'
+        if login_limit.is_blocked(request, typed_email):
+            error_message = login_limit.MESSAGE
             if is_ajax(request):
                 return JsonResponse({'error': error_message}, status=429)
             messages.error(request, error_message)
@@ -96,7 +94,7 @@ def login_view(request):
             user = authenticate(request, username=account.username if account else email,
                                 password=form.cleaned_data['password'])
             if user is not None:
-                cache.delete(rate_key)
+                login_limit.reset(request, typed_email)
                 google_link = request.session.get('google_link')   # login() may empty an old session
                 login(request, user)
                 # Not remembered: the login ends when the browser closes.
@@ -110,7 +108,7 @@ def login_view(request):
                 messages.success(request, 'Login successful!')
                 return redirect(next_url or 'landing')
 
-            cache.set(rate_key, cache.get(rate_key, 0) + 1, LOGIN_LOCKOUT_SECONDS)
+            login_limit.record_failure(request, typed_email)
             logger.warning("Failed login")
             # Same message whether the email exists or not, so accounts can't be discovered.
             error_message = 'Invalid email or password.'

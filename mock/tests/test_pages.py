@@ -37,6 +37,16 @@ class PublicPageTests(TestCase):
     def pages(self):
         return {name: self.client.get(reverse(name)).content.decode() for name in self.PAGES}
 
+    def test_every_page_can_show_the_shared_popup(self):
+        for name, html in self.pages().items():
+            with self.subTest(page=name):
+                self.assertEqual((html.count('id="popups"'), html.count('site/popup.js')), (1, 1))
+
+    def test_a_server_message_is_shown_as_a_popup(self):
+        self.client.post(reverse('login'), {'email': 'nobody@example.com', 'password': 'wrong-pass-1'})
+        html = self.client.get(reverse('google_login'), follow=True).content.decode()   # Google is not set up here
+        self.assertIn('<div class="popup error" role="alert"><p>Google sign-in is not set up yet.', html)
+
     def test_every_page_has_the_shared_menu_footer_and_colours(self):
         for name, html in self.pages().items():
             with self.subTest(page=name):

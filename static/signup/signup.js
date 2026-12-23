@@ -158,28 +158,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (response.ok) {
                     const data = await response.json();
-                    showNotification('Signup successful! Redirecting to login...');
+                    showPopup('Signup successful! Redirecting to login...');
                     setTimeout(() => {
                         window.location.href = data.redirect || '/login/';
                     }, 1000);
                 } else {
                     const data = await response.json();
                     if (data.errors) {
-                        if (data.errors.__all__) showNotification(data.errors.__all__[0], true);
+                        if (data.errors.__all__) showPopup(data.errors.__all__[0], true);
+                        else showPopup('Please correct the errors in the form.', true);
                         if (data.errors.full_name) fullNameError.textContent = data.errors.full_name[0];
                         if (data.errors.email) emailError.textContent = data.errors.email[0];
                         if (data.errors.password) passwordError.textContent = data.errors.password[0];
                         if (data.errors.agree_to_terms) termsError.textContent = data.errors.agree_to_terms[0];
-                        showNotification('Please correct the errors in the form.', true);
                     } else {
                         emailError.textContent = 'An error occurred during signup.';
-                        showNotification('An error occurred during signup.', true);
+                        showPopup('An error occurred during signup.', true);
                     }
                 }
             } catch (error) {
                 console.error('Error:', error);
                 emailError.textContent = 'Server error, please try again later';
-                showNotification('Server error, please try again later', true);
+                showPopup('Server error, please try again later', true);
             }
         }
     });
@@ -247,33 +247,4 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         updateSignupButton();
     });
-
-    const messages = document.querySelectorAll('.messages .alert');
-    if (messages.length > 0) {
-        messages.forEach(message => {
-            const messageText = message.textContent.trim();
-            const isError = message.classList.contains('alert-error');
-            showNotification(messageText, isError);
-            message.remove();
-        });
-    }
 });
-
-function showNotification(message, isError = false) {
-    const notification = document.getElementById('notification');
-    const notificationMessage = document.getElementById('notification-message');
-    if (!notification || !notificationMessage) return;
-
-    notificationMessage.textContent = message;
-    notification.classList.toggle('error', isError);
-    notification.classList.remove('hidden');
-    notification.classList.add('visible');
-    setTimeout(() => {
-        notification.classList.remove('visible');
-        setTimeout(() => {
-            notification.classList.add('hidden');
-            notification.classList.remove('error');
-            notificationMessage.textContent = '';
-        }, 300); // Match CSS transition duration
-    }, 3000);
-}

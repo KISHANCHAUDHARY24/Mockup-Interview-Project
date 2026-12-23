@@ -19,19 +19,6 @@ function escapeHtml(value) {
     return div.innerHTML;
 }
 
-function showNotification(message, isError = false) {
-    const notification = document.createElement('div');
-    notification.className = `notification ${isError ? 'error' : ''} visible`;
-    const span = document.createElement('span');
-    span.textContent = message;
-    notification.appendChild(span);
-    document.body.appendChild(notification);
-    setTimeout(() => {
-        notification.classList.remove('visible');
-        setTimeout(() => notification.remove(), 300);
-    }, 3000);
-}
-
 function gradeFor(score) {
     if (score >= 80) return { label: 'Excellent', cls: 'grade-excellent' };
     if (score >= 70) return { label: 'Good', cls: 'grade-good' };
@@ -77,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const file = e.target.files[0];
             if (!file) return;
             if (file.size > 5 * 1024 * 1024) {
-                showNotification('Profile picture must be smaller than 5 MB.', true);
+                showPopup('Profile picture must be smaller than 5 MB.', true);
                 return;
             }
             const formData = new FormData();
@@ -91,13 +78,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 const data = await response.json();
                 if (response.ok) {
                     profileAvatar.src = data.profile_picture || URL.createObjectURL(file);
-                    showNotification('Profile picture updated successfully!');
+                    showPopup('Profile picture updated successfully!');
                 } else {
-                    showNotification(data.error || 'Failed to update profile picture.', true);
+                    showPopup(data.error || 'Failed to update profile picture.', true);
                 }
             } catch (error) {
                 console.error('Error:', error);
-                showNotification('Server error, please try again later.', true);
+                showPopup('Server error, please try again later.', true);
             }
         });
     }
@@ -131,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (response.ok) {
                     document.getElementById('profileDisplayName').textContent = fullName;
                     document.getElementById('profileDisplayRole').textContent = value('profession');
-                    showNotification('Profile updated successfully!');
+                    showPopup('Profile updated successfully!');
                 } else {
                     Object.keys(data).forEach(field => {
                         const input = document.getElementById(fieldIds[field] || field);
@@ -142,11 +129,11 @@ document.addEventListener('DOMContentLoaded', () => {
                             input.parentElement.appendChild(errorSpan);
                         }
                     });
-                    showNotification('Please correct the errors in the form.', true);
+                    showPopup('Please correct the errors in the form.', true);
                 }
             } catch (error) {
                 console.error('Error:', error);
-                showNotification('Server error, please try again later.', true);
+                showPopup('Server error, please try again later.', true);
             }
         });
 
@@ -155,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btnCancel.addEventListener('click', () => {
                 profileForm.reset();
                 profileForm.querySelectorAll('.error-message').forEach(el => el.remove());
-                showNotification('Profile changes canceled.');
+                showPopup('Profile changes canceled.');
             });
         }
     }
@@ -180,7 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('Error:', error);
             toggle.classList.toggle('active');
             toggle.setAttribute('aria-checked', String(!isActive));
-            showNotification('Failed to update setting.', true);
+            showPopup('Failed to update setting.', true);
         }
     }
     document.querySelectorAll('.toggle').forEach(toggle => {
@@ -305,14 +292,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     headers: { 'X-CSRFToken': csrftoken, 'X-Requested-With': 'XMLHttpRequest' }
                 });
                 if (response.ok) {
-                    showNotification('Logged out successfully!');
+                    showPopup('Logged out successfully!');
                     setTimeout(() => { window.location.href = '/landing/'; }, 1000);
                 } else {
-                    showNotification('Failed to log out.', true);
+                    showPopup('Failed to log out.', true);
                 }
             } catch (error) {
                 console.error('Error:', error);
-                showNotification('Server error, please try again later.', true);
+                showPopup('Server error, please try again later.', true);
             }
         });
     }

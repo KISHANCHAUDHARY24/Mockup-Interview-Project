@@ -342,6 +342,7 @@ body {
 
 @media (max-width: 640px) {
     .top-bar { flex-wrap: wrap; gap: 0.4rem 0.6rem; padding: 0.5rem 0.75rem; }
+    body .popups { top: 124px; }        /* the top bar has two rows here */
     .logo { flex: 1; }
     .logo img { height: 30px; }
     .round-info { order: 1; flex: 1 0 100%; font-size: 0.9rem; }

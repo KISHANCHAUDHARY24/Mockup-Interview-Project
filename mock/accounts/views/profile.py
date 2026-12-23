@@ -6,7 +6,6 @@ from django.contrib import messages
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
-from django.core.cache import cache
 from django.db import transaction
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import render
@@ -14,10 +13,10 @@ from django.urls import reverse
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_http_methods, require_POST
 
+from mock.accounts import login_limit
 from mock.accounts.photos import photo_url, save_photo, validate_picture
 from mock.accounts.profile_form import clean_profile
-from mock.accounts.services import get_profile, login_rate_key
-from mock.accounts.views.login import LOGIN_LOCKOUT_SECONDS, LOGIN_MAX_FAILURES
+from mock.accounts.services import get_profile
 from mock.core.http import is_ajax
 from mock.interviews import plans, scoring
 from mock.models import InterviewSession, ProfilePhoto
@@ -132,11 +131,11 @@ def delete_account(request):
     if user.is_staff:
         return JsonResponse({'error': 'Admin accounts can only be deleted on the admin page.'}, status=403)
     if user.has_usable_password():
-        rate_key = login_rate_key(request, user.email)      # shared with login, so neither can be used to guess
-        if cache.get(rate_key, 0) >= LOGIN_MAX_FAILURES:
+        # The same count as at login, so neither can be used to guess.
+        if login_limit.is_blocked(request, user.email):
             return JsonResponse({'error': 'Too many wrong passwords. Please try again in 15 minutes.'}, status=429)
         if not user.check_password(request.POST.get('password', '')):
-            cache.set(rate_key, cache.get(rate_key, 0) + 1, LOGIN_LOCKOUT_SECONDS)
+            login_limit.record_failure(request, user.email)
             return JsonResponse({'error': 'This password is not correct.'}, status=400)
     elif request.POST.get('confirm', '').strip().upper() != 'DELETE':      # Google accounts have no password
         return JsonResponse({'error': 'Please type DELETE to confirm.'}, status=400)

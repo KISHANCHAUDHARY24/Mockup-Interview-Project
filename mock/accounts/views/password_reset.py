@@ -8,8 +8,8 @@ from django.core.cache import cache
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 
+from mock.accounts import login_limit
 from mock.accounts.forms import ForgotPasswordForm, NewPasswordForm
-from mock.accounts.services import login_rate_key
 from mock.models import UserProfile
 
 logger = logging.getLogger(__name__)
@@ -52,6 +52,6 @@ class NewPasswordView(auth_views.PasswordResetConfirmView):
         response = super().form_valid(form)
         # The email owner is in control now: a Google account connected earlier must prove itself again.
         UserProfile.objects.filter(user=self.user).update(google_id=None)
-        cache.delete(login_rate_key(self.request, self.user.email))
+        login_limit.reset(self.request, self.user.email)
         messages.success(self.request, 'Password changed. Please log in with your new password.')
         return response

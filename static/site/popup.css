@@ -1,0 +1,22 @@
+/* Popup messages: top centre, below the menu, always in view even when the page is scrolled. */
+.popups {
+    position: fixed; top: 84px; left: 50%; z-index: 1000; transform: translateX(-50%);
+    display: flex; flex-direction: column; gap: 0.6rem; width: min(440px, calc(100% - 2rem)); pointer-events: none;
+}
+.auth-page .popups { top: 1rem; }       /* these pages have no menu */
+.popup {
+    display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.3rem 0.3rem 1rem; pointer-events: auto;
+    color: #064e36; background: #e2f5ec; border: 1px solid #8fd0b5; border-left: 5px solid #0b7a55; border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(43, 26, 20, 0.22); font-size: 0.98rem; font-weight: 600; line-height: 1.45;
+    animation: popup-in 0.2s ease-out;
+}
+.popup.error { color: #8f1616; background: #fdecec; border-color: #f0a9a9; border-left-color: #b91c1c; }
+.popup p { flex: 1; min-width: 0; margin: 0; padding: 0.4rem 0; overflow-wrap: anywhere; }
+.popup-close {
+    flex: none; width: 44px; height: 44px; padding: 0; font-family: inherit; font-size: 1.6rem; line-height: 1;
+    color: inherit; background: none; border: 0; border-radius: 8px; cursor: pointer;
+}
+.popup-close:hover { background: rgba(43, 26, 20, 0.08); }
+@keyframes popup-in { from { opacity: 0; transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) { .popup { animation: none; } }
+@media print { .popups { display: none; } }

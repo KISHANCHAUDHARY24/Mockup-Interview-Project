@@ -51,14 +51,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Form validation and submission
     const contactForm = document.getElementById('contactForm');
-    const formStatus = document.getElementById('formStatus');
 
-    if (contactForm && formStatus) {
+    if (contactForm) {
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             let isValid = true;
-            formStatus.className = 'form-status';
-            formStatus.textContent = '';
 
             // Reset error messages
             document.querySelectorAll('.form-group').forEach((group) => {
@@ -132,24 +129,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     const result = await response.json();
                     if (result.success) {
-                        formStatus.classList.add('success');
-                        formStatus.textContent = result.message;
+                        showPopup(result.message);
                         contactForm.reset();
-                        setTimeout(() => {
-                            formStatus.textContent = '';
-                            formStatus.classList.remove('success');
-                        }, 5000);
                     } else {
-                        formStatus.classList.add('error');
-                        formStatus.textContent = result.error || 'An error occurred. Please try again.';
+                        showPopup(result.error || 'An error occurred. Please try again.', true);
                     }
                 } catch (error) {
-                    formStatus.classList.add('error');
-                    formStatus.textContent = 'An error occurred. Please try again.';
+                    showPopup('An error occurred. Please try again.', true);
                 }
             } else {
-                formStatus.classList.add('error');
-                formStatus.textContent = 'Please fix the errors above and try again.';
+                showPopup('Please correct the marked fields and try again.', true);
+                contactForm.querySelector('.error input, .error select, .error textarea').focus();
             }
         });
     }

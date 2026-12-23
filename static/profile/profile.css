@@ -858,29 +858,6 @@ body {
     }
 }
 
-
-
-
-/* for notification */
-
-.notification {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 15px 20px;
-    background: #4ade80;
-    color: white;
-    border-radius: 4px;
-    opacity: 0;
-    transition: opacity 0.3s;
-    z-index: 1000;
-}
-.notification.visible {
-    opacity: 1;
-}
-.notification.error {
-    background: #ef4444;
-}
 .error-message {
     color: #ef4444;
     font-size: 12px;

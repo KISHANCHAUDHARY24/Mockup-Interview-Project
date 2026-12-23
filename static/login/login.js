@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (response.ok) {
                     const data = await response.json();
-                    showNotification('Login successful! Redirecting...');
+                    showPopup('Login successful! Redirecting...');
                     setTimeout(() => {
                         window.location.href = data.redirect || '/landing/';
                     }, 1000);
@@ -55,17 +55,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (typeof data.error === 'object') {
                         emailError.textContent = data.error.email || '';
                         passwordError.textContent = data.error.password || '';
-                        showNotification('Please correct the errors in the form.', true);
+                        showPopup('Please correct the errors in the form.', true);
                     } else {
                         emailError.textContent = data.error || 'Invalid email or password.';
                         passwordError.textContent = '';
-                        showNotification(data.error || 'Invalid email or password.', true);
+                        showPopup(data.error || 'Invalid email or password.', true);
                     }
                 }
             } catch (error) {
                 console.error('Error:', error);
                 emailError.textContent = 'Server error, please try again later';
-                showNotification('Server error, please try again later', true);
+                showPopup('Server error, please try again later', true);
             }
         }
     });
@@ -91,37 +91,4 @@ document.addEventListener('DOMContentLoaded', () => {
             passwordError.textContent = '';
         }
     });
-
-    const messages = document.querySelectorAll('.messages .alert');
-    if (messages.length > 0) {
-        messages.forEach(message => {
-            const messageText = message.textContent.trim();
-            const isError = message.classList.contains('alert-error');
-            showNotification(messageText, isError);
-            message.remove();
-        });
-    }
-
-
 });
-
-
-// Notification helper (top-level so it exists before the DOMContentLoaded handler uses it)
-function showNotification(message, isError = false) {
-    const notification = document.getElementById('notification');
-    const notificationMessage = document.getElementById('notification-message');
-    if (!notification || !notificationMessage) return;
-
-    notificationMessage.textContent = message;
-    notification.classList.toggle('error', isError);
-    notification.classList.remove('hidden');
-    notification.classList.add('visible');
-    setTimeout(() => {
-        notification.classList.remove('visible');
-        setTimeout(() => {
-            notification.classList.add('hidden');
-            notification.classList.remove('error');
-            notificationMessage.textContent = '';
-        }, 300);
-    }, 3000);
-}

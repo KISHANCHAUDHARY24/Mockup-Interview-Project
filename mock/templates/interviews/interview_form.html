@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="{% static 'cv/cv.css' %}">
 </head>
 <body>
+    {% include 'site/popups.html' %}
     {% include 'site/nav.html' %}
     <main class="container setup">
         <div class="header">
@@ -23,11 +24,6 @@
             <p class="subtitle">Your questions are written for the job and level you choose.{% if not user.is_authenticated %} You can do one interview without an account.{% endif %}</p>
         </div>
         
-        {% if messages %}
-        <div class="messages" role="alert" style="margin-bottom: 16px; color: #b91c1c;">
-            {% for message in messages %}<p>{{ message }}</p>{% endfor %}
-        </div>
-        {% endif %}
         <form id="interviewForm" method="POST" action="{% url 'interview_form' %}">
             {% csrf_token %}
             <div class="form-grid">

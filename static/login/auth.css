@@ -70,12 +70,8 @@
     overflow-wrap: anywhere;
 }
 
-.auth-notice.error { background: #fef2f2; border-color: #fecaca; }
 
 .auth-hint { font-size: 0.85rem; color: var(--text-secondary); }
-
-.notification { top: 20px; background-color: #047857; }
-.notification.error { background-color: #b91c1c; }
 
 /* Account pages have no menu: only the form, a way back home, and the legal links. */
 .auth-page { display: flex; flex-direction: column; min-height: 100vh; background: var(--bg-color); }
@@ -90,4 +86,3 @@
 .auth-logo img { display: block; height: 64px; width: auto; }
 .auth-legal { display: flex; justify-content: center; gap: 1.5rem; padding: 0.5rem 1rem 1.25rem; }
 .auth-legal a { padding: 0.5rem 0; color: var(--text-secondary); font-size: 0.875rem; text-decoration: none; }
-.auth-page .messages { padding: 0 1.25rem; color: var(--text-color); text-align: center; }

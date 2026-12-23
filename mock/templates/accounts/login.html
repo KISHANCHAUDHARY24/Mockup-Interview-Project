@@ -17,22 +17,10 @@
     <link rel="stylesheet" href="{% static 'site/theme.css' %}">
 </head>
 <body class="auth-page">
-
-<div id="notification" class="notification hidden">
-    <span id="notification-message"></span>
-</div>
+{% include 'site/popups.html' %}
 
 {% include 'site/auth_top.html' %}
 
-{% if messages %}
-    <div class="messages">
-        {% for message in messages %}
-            <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">
-                {{ message }}
-            </div>
-        {% endfor %}
-    </div>
-{% endif %}
 <main>
     <section class="auth-section">
         <div class="container">

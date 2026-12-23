@@ -1,0 +1,38 @@
+{% extends "admin/index.html" %}
+{% block content %}
+{% if dashboard %}
+<div class="board">
+    <ul class="tiles">
+        <li><span>Users</span><strong>{{ dashboard.users }}</strong><small>{{ dashboard.new_users }} new in {{ dashboard.summary_days }} days</small></li>
+        <li><span>Interviews</span><strong>{{ dashboard.interviews }}</strong><small>finished in {{ dashboard.summary_days }} days</small></li>
+        <li><span>Average score</span><strong>{% if dashboard.average_score is None %}–{% else %}{{ dashboard.average_score|floatformat:0 }}%{% endif %}</strong><small>last {{ dashboard.summary_days }} days</small></li>
+        <li><span>New messages</span><strong>{{ dashboard.open_messages }}</strong><small>{% if perms.mock.view_contactmessage %}<a href="{% url 'admin:mock_contactmessage_changelist' %}?status__exact=new">Open the messages</a>{% else %}not answered yet{% endif %}</small></li>
+    </ul>
+    <div class="charts">
+        {% for chart in dashboard.charts %}
+        <section class="chart">
+            <h2>{{ chart.title }}</h2>
+            <p>{{ chart.total }} in the last {{ dashboard.chart_days }} days</p>
+            {% if chart.total %}
+            <div class="plot">
+                <span class="most" aria-hidden="true">{{ chart.highest }}</span>
+                <ol>{% for day in chart.days %}<li tabindex="0" aria-label="{{ day.date|date:'j F' }}: {{ day.count }} {{ chart.unit }}{{ day.count|pluralize }}"><i style="height: {{ day.height }}%"></i><b aria-hidden="true">{{ day.date|date:'j M' }}: {{ day.count }}</b></li>{% endfor %}</ol>
+            </div>
+            <div class="ends" aria-hidden="true"><span>{{ chart.days.0.date|date:'j M' }}</span><span>Today</span></div>
+            <details><summary>Show as a table</summary><table><tr><th>Day</th><th>Number</th></tr>{% for day in chart.days %}<tr><td>{{ day.date|date:'j M Y' }}</td><td>{{ day.count }}</td></tr>{% endfor %}</table></details>
+            {% else %}<p class="none">Nothing yet.</p>{% endif %}
+        </section>
+        {% endfor %}
+        <section class="chart">
+            <h2>Most popular job roles</h2>
+            <p>Last {{ dashboard.summary_days }} days</p>
+            {% if dashboard.roles %}
+            <ul class="roles">{% for role in dashboard.roles %}<li><span>{{ role.name }}</span><i style="width: {{ role.width }}%"></i><strong>{{ role.count }}</strong></li>{% endfor %}</ul>
+            {% else %}<p class="none">Nothing yet.</p>{% endif %}
+        </section>
+    </div>
+    <p class="note">Interviews without an account are not saved, so they are not counted. Days are in {% now 'e' %} time.</p>
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}
