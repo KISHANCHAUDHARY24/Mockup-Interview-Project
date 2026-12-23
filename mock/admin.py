@@ -25,6 +25,6 @@ class ContactMessageAdmin(admin.ModelAdmin):
 
 @admin.register(InterviewSession)
 class InterviewSessionAdmin(admin.ModelAdmin):
-    list_display = ('user', 'interview_type', 'job_role', 'overall_score', 'average_score', 'date')
-    list_filter = ('interview_type', 'date')
+    list_display = ('user', 'interview_type', 'job_role', 'verdict', 'overall_score', 'average_score', 'date')
+    list_filter = ('verdict', 'interview_type', 'date')
     search_fields = ('user__email', 'job_role')

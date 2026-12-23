@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}InterviewAI{% endblock %}</title>
+    <meta name="description" content="{% block description %}Practise realistic IT job interviews with an AI interviewer and get honest feedback.{% endblock %}">
+    <meta property="og:site_name" content="InterviewAI">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="InterviewAI: practise your IT job interview">
+    <meta property="og:description" content="Realistic mock interviews for IT jobs, with honest feedback after every answer.">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-image.png' %}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#2b1a14">
+    <link rel="icon" href="{% static 'images/favicon-warm.ico' %}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'site/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'site/site.css' %}">
+</head>
+<body>
+{% include 'site/nav.html' %}
+{% for message in messages %}
+<div class="notice{% if 'error' in message.tags %} error{% endif %}" role="status"><div class="wrap">{{ message }}</div></div>
+{% endfor %}
+<main>
+{% block content %}{% endblock %}
+{% block last %}
+<section class="last">
+    <div class="wrap">
+        <h2>Ready for a practice round?</h2>
+        <p>It's free, and your first interview needs no account.</p>
+        <div class="buttons"><a class="button light" href="{% url 'interview_form' %}">Start an interview</a></div>
+    </div>
+</section>
+{% endblock %}
+</main>
+{% include 'site/footer.html' %}
+{% block scripts %}<script src="{% static 'site/site.js' %}"></script>{% endblock %}
+</body>
+</html>

@@ -1,0 +1,93 @@
+/* Shared by login, signup, forgot password and new password */
+
+.toggle-password {
+    right: 4px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+}
+
+.toggle-password:focus-visible,
+.google-button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.toggle-password .eye-slash { display: none; }
+.toggle-password[aria-pressed="true"] .eye-slash { display: inline; }
+
+.input-icon-wrapper:has(.toggle-password) .input-with-icon { padding-right: 44px; }
+
+/* Edge draws its own eye next to ours */
+.input-with-icon::-ms-reveal { display: none; }
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.login-options .forgot-password { font-size: 0.9rem; }
+
+.auth-form .btn-block { justify-content: center; }
+
+.auth-card .auth-divider { margin: 0; }
+
+.google-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 48px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background: #ffffff;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.google-button:hover { background: #fdf9f5; }
+
+.google-note {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.auth-notice {
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    background: #fbe9df;
+    border: 1px solid #e8bfa9;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.auth-notice.error { background: #fef2f2; border-color: #fecaca; }
+
+.auth-hint { font-size: 0.85rem; color: var(--text-secondary); }
+
+.notification { top: 20px; background-color: #047857; }
+.notification.error { background-color: #b91c1c; }
+
+/* Account pages have no menu: only the form, a way back home, and the legal links. */
+.auth-page { display: flex; flex-direction: column; min-height: 100vh; background: var(--bg-color); }
+.auth-page main { flex: 1; display: flex; }
+.auth-page .auth-section { flex: 1; min-width: 0; min-height: 0; padding: 1rem 0; background: none; }
+.auth-page .auth-section::before { content: none; }
+.auth-page .auth-container { border: 1px solid var(--border-color); }
+.auth-page .auth-section .container { width: 100%; }
+.auth-back { align-self: flex-start; padding: 1rem 1.25rem; color: var(--text-secondary); font-size: 0.95rem; font-weight: 500; text-decoration: none; }
+.auth-back:hover, .auth-legal a:hover { color: var(--primary-color); text-decoration: underline; }
+.auth-logo { display: block; width: fit-content; margin: 0 auto 0.75rem; }
+.auth-logo img { display: block; height: 64px; width: auto; }
+.auth-legal { display: flex; justify-content: center; gap: 1.5rem; padding: 0.5rem 1rem 1.25rem; }
+.auth-legal a { padding: 0.5rem 0; color: var(--text-secondary); font-size: 0.875rem; text-decoration: none; }
+.auth-page .messages { padding: 0 1.25rem; color: var(--text-color); text-align: center; }

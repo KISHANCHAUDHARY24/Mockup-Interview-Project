@@ -1,0 +1,25 @@
+<section class="cv-report" aria-labelledby="cvReportTitle">
+    <h2 id="cvReportTitle">{% if section.cv or section.not_asked %}Your CV in this interview{% else %}The job advert in this interview{% endif %}</h2>
+    {% if section.cv %}
+    <p class="muted">How well your answers backed up what your CV says.</p>
+    <ul class="cv-results">
+        {% for item in section.cv %}<li><span>{{ item.name }}</span> <strong class="cv-{{ item.status }}">{{ item.label }}{% if item.score is not None %} · {{ item.score|floatformat }}%{% endif %}</strong></li>
+        {% endfor %}
+    </ul>
+    {% elif section.not_asked %}
+    <p class="muted">No question about your CV was answered in this interview.</p>
+    {% endif %}
+    {% if section.job %}
+    {% if section.cv or section.not_asked %}<h3>Skills from the job advert</h3>{% endif %}
+    <ul class="cv-results">
+        {% for item in section.job %}<li><span>{{ item.name }}</span> <strong class="cv-{{ item.status }}">{{ item.label }}{% if item.score is not None %} · {{ item.score|floatformat }}%{% endif %}</strong></li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% if section.not_asked %}
+    <details>
+        <summary>On your CV, but not asked this time ({{ section.not_asked|length }})</summary>
+        <p>{{ section.not_asked|join:", " }}</p>
+    </details>
+    {% endif %}
+</section>

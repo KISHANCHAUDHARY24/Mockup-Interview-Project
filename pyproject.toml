@@ -1,0 +1,22 @@
+# Settings of the code checker. Run: ruff check .
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["staticfiles", "venv", "*/migrations/*"]
+
+[tool.ruff.lint]
+# Errors, unused code, import order, likely bugs, old syntax, and functions that do too much.
+select = ["E", "F", "I", "B", "UP", "C90"]
+
+[tool.ruff.lint.per-file-ignores]
+# Long lines are data here: problem texts, programs in other languages, Gemini replies.
+"mock/coding/catalog.py" = ["E501"]
+"mock/coding/languages.py" = ["E501"]
+"**/tests/*" = ["E501", "E731", "B905", "UP031"]
+"cv/tests.py" = ["E501"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.ruff.lint.isort]
+known-first-party = ["cv", "interview", "mock"]

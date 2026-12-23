@@ -1,0 +1,38 @@
+{% load static %}
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="{% url 'landing' %}" class="logo"><img src="{% static 'images/logo-warm.svg' %}" alt="InterviewAI" class="footer-logo"></a>
+                <p class="brand-description">Realistic mock interviews for IT jobs, with honest feedback after every answer.</p>
+            </div>
+            <div class="footer-links">
+                <h3 class="footer-title">Product</h3>
+                <ul class="link-list">
+                    <li><a href="{% url 'guide' %}">How it works</a></li>
+                    <li><a href="{% url 'pricing' %}">Pricing</a></li>
+                    <li><a href="{% url 'interview_form' %}">Start an interview</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3 class="footer-title">Help</h3>
+                <ul class="link-list">
+                    <li><a href="{% url 'faq' %}">FAQ</a></li>
+                    <li><a href="{% url 'blog' %}">Interview tips</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3 class="footer-title">Company</h3>
+                <ul class="link-list">
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'privacy' %}">Privacy policy</a></li>
+                    <li><a href="{% url 'terms' %}">Terms of service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="copyright">© <span id="current-year">{% now "Y" %}</span> InterviewAI. All rights reserved.</p>
+        </div>
+    </div>
+</footer>

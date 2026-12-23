@@ -1,0 +1,37 @@
+{% extends 'site/base.html' %}
+{% block title %}Pricing - InterviewAI{% endblock %}
+{% block description %}InterviewAI is free. All interview types, the coding round and full reports are included.{% endblock %}
+{% block content %}
+<section class="page-top">
+    <div class="wrap">
+        <h1>InterviewAI is free</h1>
+        <p>There are no paid plans, and we never ask for your card details.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="wrap contact">
+        <div class="price-card">
+            <h2>Free</h2>
+            <p class="price">$0</p>
+            <ul class="ticks">
+                <li>All four interview types and three lengths</li>
+                <li>Coding round in 8 languages, such as Python, Java and C++</li>
+                <li>Follow-up questions and hints</li>
+                <li>Full report with PDF download</li>
+                <li>Saved history when you log in</li>
+            </ul>
+            <a class="button" href="{% url 'interview_form' %}">Start an interview</a>
+        </div>
+        <div class="prose">
+            <h2>Good to know</h2>
+            <h3>Do I need an account?</h3>
+            <p>Not for your first interview. After that, a free account lets you do more, save your reports and follow your progress.</p>
+            <h3>Is there a limit?</h3>
+            <p>{% if daily_limit %}Yes, {{ daily_limit }} interview{{ daily_limit|pluralize }} a day with an account.{% else %}Not with an account.{% endif %} If many people practise at the same time, the AI can be busy for a moment. We then try again for you.</p>
+            <h3>Will it stay free?</h3>
+            <p>If we ever add paid plans, we will say so here first. You will never be charged without agreeing to it.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block last %}{% endblock %}

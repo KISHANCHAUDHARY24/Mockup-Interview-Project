@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your profile - InterviewAI</title>
+    <meta name="description" content="Practice job interviews with AI-powered mock interviews. Get personalized feedback and land your dream job.">
+    <meta name="author" content="InterviewAI">
+    <link rel="icon" href="{% static 'images/favicon-warm.ico' %}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'profile/profile.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+    <link rel="stylesheet" href="{% static 'site/theme.css' %}">
+</head>
+<body>
+{% include 'site/nav.html' %}
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="profile-summary">
+                    <img src="{% if photo_url %}{{ photo_url }}{% else %}data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23b4451f'/%3E%3C/svg%3E{% endif %}" alt="Profile picture" class="profile-avatar" id="profileAvatar">
+                    <div class="profile-name" id="profileDisplayName">{{ profile.full_name }}</div>
+                    <div class="profile-role" id="profileDisplayRole">{{ profile.profession|default:"" }}</div>
+                    <div class="profile-stats">
+                        <div class="stat-box">
+                            <div class="stat-number" id="sidebarTotalInterviews">{{ total_interviews }}</div>
+                            <div class="stat-label">Interviews</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number" id="sidebarAvgScore">{{ avg_score }}%</div>
+                            <div class="stat-label">Avg Score</div>
+                        </div>
+                    </div>
+                    <input type="file" id="profilePictureUpload" accept="image/*" style="display: none;">
+                    <button class="btn btn-outline upload-btn" id="changePhotoBtn">
+                        Change Photo
+                    </button>
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" data-tab="profile">Profile Information</a>
+                    <a href="#" class="nav-item" data-tab="scores">Practice Scores</a>
+                    <a href="#" class="nav-item" data-tab="settings">Account Settings</a>
+                </nav>
+            </aside>
+            <!-- Main Content -->
+            <main class="content-area">
+                <!-- Profile Tab -->
+                <div id="profile-tab" class="tab-content active">
+                    <div class="content-header">
+                        <h1 class="content-title">Profile Information</h1>
+                        <p class="content-subtitle">Manage your personal information and professional details</p>
+                    </div>
+                    <div class="content-body">
+                        <form class="profile-form" id="profileForm">
+                            <div class="form-section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Personal Information</h2>
+                                    <p class="section-description">Update your basic personal details</p>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label" for="firstName">First Name</label>
+                                        <input type="text" id="firstName" class="form-input" value="{{ user.first_name }}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="lastName">Last Name</label>
+                                        <input type="text" id="lastName" class="form-input" value="{{ user.last_name }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="email">Email Address</label>
+                                        <input type="email" id="email" class="form-input" value="{{ user.email }}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="phone">Phone Number</label>
+                                        <input type="tel" id="phone" class="form-input" value="{{ profile.phone|default:'' }}" placeholder="+1 555 123 4567">
+                                    </div>
+                                    <div class="form-group full-width">
+                                        <label class="form-label" for="location">Location</label>
+                                        <input type="text" id="location" class="form-input" value="{{ profile.location|default:'' }}" placeholder="City, State/Country">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-section">
+                                <div class="section-header">
+                                    <h2 class="section-title">Professional Information</h2>
+                                    <p class="section-description">Tell us about your professional background</p>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label" for="profession">Current Position</label>
+                                        <input type="text" id="profession" class="form-input" value="{{ profile.profession|default:'' }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="experience">Years of Experience</label>
+                                        <select id="experience" class="form-select">
+                                            <option value="0-1" {% if profile.experience == "0-1" %}selected{% endif %}>0-1 years</option>
+                                            <option value="2-3" {% if profile.experience == "2-3" %}selected{% endif %}>2-3 years</option>
+                                            <option value="4-5" {% if profile.experience == "4-5" %}selected{% endif %}>4-5 years</option>
+                                            <option value="6-10" {% if profile.experience == "6-10" %}selected{% endif %}>6-10 years</option>
+                                            <option value="10+" {% if profile.experience == "10+" %}selected{% endif %}>10+ years</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group full-width">
+                                        <label class="form-label" for="bio">Professional Bio</label>
+                                        <textarea id="bio" class="form-textarea" placeholder="Tell us about your professional background, skills, and career goals...">{{ profile.bio|default:'' }}</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="action-buttons">
+                                <button type="submit" class="btn-save">Save Changes</button>
+                                <button type="button" class="btn-cancel">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <!-- Scores Tab -->
+                <div id="scores-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1 class="content-title">Practice Scores</h1>
+                        <p class="content-subtitle">Track your interview performance and progress over time</p>
+                    </div>
+                    <div class="content-body">
+                        <div class="scores-overview">
+                            <div class="score-chart-container">
+                                <div class="chart-header">
+                                    <h3 class="chart-title">Performance Trend</h3>
+                                    <p class="chart-subtitle">Overall score of your recent interviews</p>
+                                </div>
+                                <div class="chart-placeholder">
+                                    <canvas id="trendChart" aria-label="Score trend chart"></canvas>
+                                </div>
+                                <div class="progress-section">
+                                    <div class="progress-header">
+                                        <span class="progress-title">Overall Progress</span>
+                                        <span class="progress-value" id="progressValue">No data yet</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="performance-metrics">
+                                <div class="metric-card">
+                                    <div class="metric-value" id="totalInterviews">{{ total_interviews }}</div>
+                                    <div class="metric-label">Total Interviews</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-value" id="avgScore">{{ avg_score }}%</div>
+                                    <div class="metric-label">Average Score</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="section-header">
+                            <h2 class="section-title">Recent Practice Sessions</h2>
+                            <p class="section-description">Your latest interview practice results</p>
+                        </div>
+                        <div class="scores-list" id="scoresList">
+                            <p class="section-description">No interviews yet. Finish an interview while logged in and it will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Settings Tab -->
+                <div id="settings-tab" class="tab-content">
+                    <div class="content-header">
+                        <h1 class="content-title">Account Settings</h1>
+                        <p class="content-subtitle">See your plan, get help, or delete your account</p>
+                    </div>
+                    <div class="content-body">
+                        <div class="settings-grid">
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Account</h3>
+                                <div class="setting-item">
+                                    <span class="setting-label">Current Plan</span>
+                                    <div class="setting-control">
+                                        <span style="color: var(--primary-color); font-weight: 600;">{{ profile.plan }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="settings-group">
+                                <h3 class="settings-group-title">Support</h3>
+                                <div class="setting-item">
+                                    <span class="setting-label">Help Center</span>
+                                    <div class="setting-control">
+                                        <a href="#" class="btn btn-outline" id="helpCenterBtn">Get Help</a>
+                                    </div>
+                                </div>
+                                <div class="setting-item">
+                                    <span class="setting-label">Contact Support</span>
+                                    <div class="setting-control">
+                                        <a href="#" class="btn btn-outline" id="contactSupportBtn">Contact</a>
+                                    </div>
+                                </div>
+                                <div class="setting-item">
+                                    <span class="setting-label">Log Out</span>
+                                    <div class="setting-control">
+                                        <a href="#" class="btn btn-primary" id="logoutBtn2">Log Out</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="settings-group" id="deleteGroup">
+                                <h3 class="settings-group-title">Delete account</h3>
+                                <p>This deletes your account, profile, photo and all interview reports for good.</p>
+                                <button type="button" class="btn btn-danger" id="deleteAccountBtn">Delete my account</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+{% include 'site/footer.html' %}
+
+
+
+<dialog id="deleteDialog" class="delete-dialog" aria-labelledby="deleteTitle">
+    <form id="deleteForm" action="{% url 'delete_account' %}">
+        <h2 id="deleteTitle">Delete your account?</h2>
+        <p>Your profile, photo and {{ total_interviews }} saved interview{{ total_interviews|pluralize }} will be deleted. This cannot be undone. Download any report you want to keep first.</p>
+        {% if user.has_usable_password %}
+        <label for="deleteConfirm">Enter your password to confirm</label>
+        <input type="password" id="deleteConfirm" name="password" autocomplete="current-password" required>
+        {% else %}
+        <label for="deleteConfirm">Type DELETE to confirm</label>
+        <input type="text" id="deleteConfirm" name="confirm" autocomplete="off" required>
+        {% endif %}
+        <p class="delete-error" id="deleteError" role="alert"></p>
+        <div class="delete-actions">
+            <button type="button" class="btn btn-outline" id="deleteCancel">Keep my account</button>
+            <button type="submit" class="btn btn-danger" id="deleteSubmit">Delete for good</button>
+        </div>
+    </form>
+</dialog>
+{{ sessions|json_script:"sessions-data" }}
+<script src="{% static 'profile/profile.js' %}"></script>
+</body>
+</html>
+
+
+
+

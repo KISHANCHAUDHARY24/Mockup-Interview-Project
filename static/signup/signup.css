@@ -1,17 +1,17 @@
 :root {
-    --primary-color: #4f46e5;
-    --primary-hover: #4338ca;
-    --text-color: #1f2937;
-    --text-secondary: #6b7280;
-    --border-color: #d1d5db;
-    --bg-color: #f3f4f6;
+    --primary-color: #b4451f;
+    --primary-hover: #8f3516;
+    --text-color: #2b1a14;
+    --text-secondary: #6b574c;
+    --border-color: #dccabd;
+    --bg-color: #f8f1ea;
     --container-bg: #ffffff;
     --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     --radius: 0.5rem;
     --spacing-sm: 0.5rem;
     --spacing-md: 1rem;
     --spacing-lg: 2rem;
-    --gradient: linear-gradient(135deg, #154e15, #092b9b);
+    --gradient: linear-gradient(135deg, #154e15, #8f3516);
     --strength-weak: #ef4444;
     --strength-medium: #f59e0b;
     --strength-strong: #10b981;
@@ -104,7 +104,7 @@ body {
 }
 
 .btn-primary:disabled {
-    background: #d1d5db;
+    background: #dccabd;
     color: white;
     cursor: not-allowed;
 }
@@ -305,7 +305,7 @@ body {
 .input-with-icon:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    box-shadow: 0 0 0 3px rgba(180, 69, 31, 0.1);
 }
 
 .toggle-password {
@@ -342,7 +342,7 @@ body {
 
 .strength-bar {
     height: 6px;
-    background: #e5e7eb;
+    background: #eadfd6;
     border-radius: 3px;
     overflow: hidden;
 }
@@ -445,7 +445,7 @@ body {
 }
 
 .google-btn:hover {
-    background: #f8f9fa;
+    background: #fdf9f5;
 }
 
 .github-btn:hover {

@@ -1,0 +1,50 @@
+{% load static %}
+<section class="full-width cv-box" id="cvBox" data-url="{% url 'cv_read' %}" aria-labelledby="cvTitle">
+    <h2 id="cvTitle"><i class="fas fa-file-alt"></i> Interview based on your CV (Optional)</h2>
+    <p class="cv-help">About half of the questions will be about your own skills and projects. Leave this empty for a normal interview.</p>
+
+    <div id="cvInput">
+        <div class="cv-field">
+            <label for="cvFile">Your CV as a PDF (max 5 MB)</label>
+            <input type="file" id="cvFile" accept=".pdf,application/pdf">
+        </div>
+        <details class="cv-field">
+            <summary>Or paste the text of your CV</summary>
+            <textarea id="cvText" rows="6" maxlength="20000" aria-label="Text of your CV"></textarea>
+        </details>
+        <p class="cv-privacy">Your CV is sent to Google Gemini to read it, and Google may use it to improve its products. Remove anything private first. We don't keep the file. <a href="{% url 'privacy' %}#your-cv" target="_blank" rel="noopener">Read more</a></p>
+        <button type="button" class="btn btn-outline" id="cvRead">Read my CV</button>
+    </div>
+    <p class="cv-status" id="cvStatus" role="status"></p>
+
+    <div id="cvResult" hidden>
+        <h3 id="cvResultTitle" tabindex="-1">Please check what we found</h3>
+        <p class="cv-help">Fix mistakes and delete anything you don't want to be asked about.</p>
+        <div class="cv-field">
+            <label for="cvSkills">Skills, with commas between them</label>
+            <textarea id="cvSkills" name="cvSkills" rows="3" maxlength="2000">{{ form_data.cv.skills|join:", " }}</textarea>
+        </div>
+        <div class="cv-field">
+            <label for="cvProjects">Projects, one per line</label>
+            <textarea id="cvProjects" name="cvProjects" rows="4" maxlength="2500">{% for line in form_data.cv.projects %}{{ line }}
+{% endfor %}</textarea>
+        </div>
+        <div class="cv-field">
+            <label for="cvExperience">Work experience, one per line</label>
+            <textarea id="cvExperience" name="cvExperience" rows="4" maxlength="2500">{% for line in form_data.cv.experience %}{{ line }}
+{% endfor %}</textarea>
+        </div>
+        <div class="cv-field">
+            <label for="cvEducation">Education, one per line</label>
+            <textarea id="cvEducation" name="cvEducation" rows="2" maxlength="700">{% for line in form_data.cv.education %}{{ line }}
+{% endfor %}</textarea>
+        </div>
+        <button type="button" class="btn btn-outline" id="cvRemove">Remove my CV</button>
+    </div>
+
+    <div class="cv-field cv-advert">
+        <label for="jobAdvert">Job advert (Optional)</label>
+        <textarea id="jobAdvert" name="jobAdvert" rows="4" maxlength="6000" placeholder="Paste the job description. We will also ask about skills the job needs.">{{ form_data.job_advert|default:'' }}</textarea>
+    </div>
+</section>
+<script src="{% static 'cv/cv.js' %}" defer></script>

@@ -10,11 +10,12 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
-from pathlib import Path
 import os
-from dotenv import load_dotenv
+from pathlib import Path
+
 import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -53,9 +54,12 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'mock',
+    'cv',
 ]
 
 MIDDLEWARE = [
+    'mock.core.request_id.RequestIDMiddleware',     # first, so every log line has the ID
+    'mock.core.security_headers.SecurityHeadersMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',  # serves static files under Gunicorn
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -96,6 +100,9 @@ DATABASES = {
         conn_max_age=600,
     )
 }
+if DATABASES['default']['ENGINE'] == 'django.db.backends.sqlite3':
+    # Two saves at the same moment wait for each other instead of failing with "database is locked".
+    DATABASES['default'].setdefault('OPTIONS', {})['transaction_mode'] = 'IMMEDIATE'
 
 
 # Password validation
@@ -139,7 +146,7 @@ STATICFILES_DIRS = [
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
-    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
+    "staticfiles": {"BACKEND": "mock.core.static_storage.VersionedStaticFilesStorage"},
 }
 
 # User uploads (profile pictures)
@@ -164,6 +171,35 @@ SIGNUP_REDIRECT_URL = 'login'
 # Gemini model used for question generation and evaluation
 GEMINI_MODEL = os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite')
 
+# Interviews each account may start per day (days follow TIME_ZONE). 0 = no limit.
+DAILY_INTERVIEW_LIMIT = int(os.getenv('DAILY_INTERVIEW_LIMIT') or 0)
+
+# Sign in with Google (https://console.cloud.google.com/auth/clients). Off until both are set.
+GOOGLE_CLIENT_ID = os.getenv('GOOGLE_CLIENT_ID', '').strip()
+GOOGLE_CLIENT_SECRET = os.getenv('GOOGLE_CLIENT_SECRET', '').strip()
+
+# Email (password reset): Brevo's HTTPS API, or any SMTP server, or the terminal in development.
+BREVO_API_KEY = os.getenv('BREVO_API_KEY', '').strip()
+EMAIL_HOST = os.getenv('EMAIL_HOST', '').strip()
+EMAIL_PORT = int(os.getenv('EMAIL_PORT') or 587)
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '').strip()
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_SSL = EMAIL_PORT == 465
+EMAIL_USE_TLS = not EMAIL_USE_SSL
+EMAIL_TIMEOUT = 10
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL') or EMAIL_HOST_USER or 'InterviewAI <noreply@localhost>'
+# Who is told about new messages from the contact form
+CONTACT_EMAIL = os.getenv('CONTACT_EMAIL', '').strip() or 'interviewaitest@gmail.com'
+if BREVO_API_KEY:
+    EMAIL_BACKEND = 'mock.core.email_backend.BrevoEmailBackend'
+elif EMAIL_HOST:
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+else:
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# Never print reset links to production logs: without an email service, reset is switched off there.
+EMAIL_ENABLED = bool(BREVO_API_KEY or EMAIL_HOST or DEBUG)
+PASSWORD_RESET_TIMEOUT = 60 * 60
+
 # Cache (used for login rate limiting). Use Redis in production.
 CACHES = {
     'default': {
@@ -174,8 +210,15 @@ CACHES = {
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
-    'handlers': {'console': {'class': 'logging.StreamHandler'}},
-    'loggers': {'mock': {'handlers': ['console'], 'level': 'INFO'}},
+    'filters': {'request_id': {'()': 'mock.core.request_id.RequestIDFilter'}},
+    'formatters': {'line': {'format': '{asctime} {levelname} [{request_id}] {name}: {message}', 'style': '{'}},
+    'handlers': {'console': {'class': 'logging.StreamHandler', 'filters': ['request_id'], 'formatter': 'line'}},
+    'loggers': {
+        'mock': {'handlers': ['console'], 'level': 'INFO'},
+        'cv': {'handlers': ['console'], 'level': 'INFO'},
+        # Without this, Django prints the details of a crashed page only while DEBUG is on.
+        'django': {'handlers': ['console'], 'level': 'INFO', 'propagate': False},
+    },
 }
 
 # Production security settings (active when DEBUG is off)
@@ -183,6 +226,7 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_SSL_REDIRECT = os.getenv('DJANGO_SECURE_SSL_REDIRECT', 'True').lower() in ('1', 'true', 'yes')
+    SECURE_REDIRECT_EXEMPT = [r'^healthz/$']      # the host asks for it inside its own network
     SECURE_HSTS_SECONDS = int(os.getenv('DJANGO_HSTS_SECONDS', '3600'))
     SECURE_CONTENT_TYPE_NOSNIFF = True
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')

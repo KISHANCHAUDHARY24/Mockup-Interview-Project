@@ -1,0 +1,10 @@
+{% autoescape off %}New message from the InterviewAI contact form.
+
+Name:  {{ contact.name }}
+Email: {{ contact.email }}
+Topic: {{ contact.topic }}
+
+{{ contact.message }}
+
+--
+Reply to this email to answer {{ contact.name }}. The message is also saved in the admin page.{% endautoescape %}

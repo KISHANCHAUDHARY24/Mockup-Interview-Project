@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview in progress - InterviewAI</title>
+    <link rel="icon" href="{% static 'images/favicon-warm.ico' %}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'start_interview/start_interview.css' %}">
+    <script src="{% static 'start_interview/icons.js' %}" defer></script>
+    <script src="{% static 'start_interview/avatar.js' %}" defer></script>
+    <script src="{% static 'start_interview/devices.js' %}" defer></script>
+    <script src="{% static 'start_interview/speech.js' %}" defer></script>
+    <script src="{% static 'start_interview/camera.js' %}" defer></script>
+    <script src="{% static 'start_interview/device-check.js' %}" defer></script>
+    <script src="{% static 'start_interview/code-runner.js' %}" defer></script>
+    <script src="{% static 'start_interview/coding.js' %}" defer></script>
+    <script src="{% static 'start_interview/interview.js' %}" defer></script>
+</head>
+<body data-interview-url="{% url 'interview_start' %}" data-hint-url="{% url 'interview_hint' %}" data-feedback-url="{% url 'feedback' %}" data-home-url="{% url 'landing' %}" data-code-worker-url="{% static 'start_interview/code-worker.js' %}">
+    {% csrf_token %}
+    <svg hidden>
+        <symbol id="icon-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5V8h4.5"/></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14M15 5v14"/></symbol>
+        <symbol id="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+        <symbol id="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+        <symbol id="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+        <symbol id="icon-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="12" height="11" rx="2.5"/><path d="M15 11l6-3.5v9L15 13z"/></symbol>
+        <symbol id="icon-camera-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="12" height="11" rx="2.5"/><path d="M15 11l6-3.5v9L15 13zM3.5 3.5l17 17"/></symbol>
+        <symbol id="icon-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></symbol>
+        <symbol id="icon-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+        <symbol id="icon-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10.5 11v5M13.5 11v5"/></symbol>
+    </svg>
+    <header class="top-bar">
+        <a href="{% url 'landing' %}" class="logo"><img src="{% static 'images/logo-warm.svg' %}" alt="InterviewAI home"></a>
+        <p id="round-info" class="round-info"></p>
+        <div id="timer" class="timer" role="timer" aria-live="off">
+            <span class="timer-label" id="timer-label">Time left</span>
+            <span id="time-left">--:--</span>
+        </div>
+        <button type="button" id="end-interview" class="btn btn-danger-outline">End interview</button>
+    </header>
+
+    <nav class="progress" aria-label="Interview progress">
+        <ol id="round-steps" class="round-steps"></ol>
+        <p id="question-count" class="question-count"></p>
+    </nav>
+
+    <main class="room">
+        <h1 class="sr-only">Mock interview</h1>
+
+        <section class="stage" aria-label="Video call">
+            <div class="tile interviewer-tile" id="interviewer-tile">
+                <div id="avatar" class="avatar" role="img" aria-label="Your interviewer"></div>
+                <p class="tile-name"><span id="interviewer-name">Interviewer</span></p>
+                <p id="interviewer-status" class="status-pill" role="status"></p>
+            </div>
+            <div class="tile camera-tile" id="camera-tile">
+                <video id="camera-video" autoplay playsinline muted hidden aria-label="Your camera preview"></video>
+                <p id="camera-placeholder" class="camera-placeholder">Camera off</p>
+                <p class="tile-name">You</p>
+            </div>
+            <div class="stage-controls">
+                <div class="control-group" role="group" aria-label="Interviewer's voice">
+                    <button type="button" id="replay-voice" class="btn btn-icon btn-quiet" aria-label="Replay question" title="Replay question" disabled><svg class="icon" aria-hidden="true"><use href="#icon-replay"/></svg></button>
+                    <button type="button" id="pause-voice" class="btn btn-icon btn-quiet" aria-label="Pause voice" title="Pause voice" disabled><svg class="icon" aria-hidden="true"><use href="#icon-pause"/></svg></button>
+                    <button type="button" id="mute-voice" class="btn btn-icon btn-quiet" aria-label="Mute interviewer" title="Mute interviewer"><svg class="icon" aria-hidden="true"><use href="#icon-sound"/></svg></button>
+                </div>
+                <button type="button" id="camera-toggle" class="btn btn-icon btn-quiet" aria-label="Turn camera on" title="Turn camera on" aria-describedby="camera-note"><svg class="icon" aria-hidden="true"><use href="#icon-camera-off"/></svg></button>
+                <p id="camera-note" class="note">Only you see your camera. It is never recorded, uploaded or analysed.</p>
+                <p id="camera-message" class="device-message" role="status"></p>
+            </div>
+        </section>
+
+        <!-- Everything the candidate works with. A round can swap this for another tool, such as a code editor. -->
+        <section class="workspace" id="workspace" aria-label="Question and answer">
+            <div id="start-panel" class="panel start-panel" hidden>
+                <h2>Welcome back</h2>
+                <p><span id="start-name">Your interviewer</span> will read the question aloud. The timer starts when it has been read.</p>
+                <div class="start-actions">
+                    <button type="button" id="start-button" class="btn btn-primary">Continue interview</button>
+                    <button type="button" id="open-check" class="btn btn-outline">Check devices</button>
+                </div>
+            </div>
+
+            <div id="device-check" class="panel device-check" hidden>
+                <h2 id="check-title" tabindex="-1">Check your setup</h2>
+                <p id="check-summary" class="check-summary"></p>
+                <ul class="check-list">
+                    <li class="check" id="check-speaker">
+                        <svg class="icon check-icon" aria-hidden="true"><use href="#icon-sound"/></svg>
+                        <div class="check-body">
+                            <h3>Speaker <span class="check-status" id="speaker-status" role="status"></span></h3>
+                            <p class="note">Hear the interviewer say a short sentence.</p>
+                            <p class="device-message" id="speaker-message" role="status"></p>
+                            <div class="check-actions" id="speaker-answer" hidden>
+                                <button type="button" id="speaker-yes" class="btn btn-outline">Yes, I heard it</button>
+                                <button type="button" id="speaker-no" class="btn btn-outline">No</button>
+                            </div>
+                            <div class="check-actions">
+                                <button type="button" id="speaker-test" class="btn btn-outline">Play test sound</button>
+                                <button type="button" id="speaker-skip" class="btn btn-link" aria-label="Skip the speaker check">Skip</button>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="check" id="check-microphone">
+                        <svg class="icon check-icon" aria-hidden="true"><use href="#icon-mic"/></svg>
+                        <div class="check-body">
+                            <h3>Microphone <span class="check-status" id="microphone-status" role="status"></span></h3>
+                            <p class="note">Say a few words and watch the bar move.</p>
+                            <div class="meter" id="mic-meter" aria-hidden="true" hidden><div class="meter-level" id="mic-level"></div></div>
+                            <p class="live-transcript" id="mic-words" aria-hidden="true"></p>
+                            <p class="device-message" id="microphone-message" role="status"></p>
+                            <div class="device-choice" id="microphone-choice" hidden>
+                                <label for="microphone-select">Microphone to use</label>
+                                <select id="microphone-select"></select>
+                                <p id="microphone-default-note" class="note" hidden>Live text always listens to your browser's default microphone. If it misses your words, your recording from this one is used instead.</p>
+                            </div>
+                            <div class="check-actions">
+                                <button type="button" id="microphone-test" class="btn btn-outline">Test microphone</button>
+                                <button type="button" id="microphone-skip" class="btn btn-link" aria-label="Skip the microphone check">Skip</button>
+                            </div>
+                            <p class="note">This test is not sent to our server or saved. In the interview, your answers are used to grade you. Live text may be processed by your browser's speech service, for example Google in Chrome. <a href="{% url 'privacy' %}#microphone-and-camera" target="_blank" rel="noopener">Privacy policy</a></p>
+                        </div>
+                    </li>
+                    <li class="check" id="check-camera">
+                        <svg class="icon check-icon" aria-hidden="true"><use href="#icon-camera"/></svg>
+                        <div class="check-body">
+                            <h3>Camera <span class="check-status" id="camera-status" role="status"></span></h3>
+                            <p class="note">Optional. Only you see it, and it is never recorded or uploaded.</p>
+                            <p class="device-message" id="camera-check-message" role="status"></p>
+                            <div class="device-choice" id="camera-choice" hidden>
+                                <label for="camera-select">Camera to use</label>
+                                <select id="camera-select"></select>
+                            </div>
+                            <div class="check-actions">
+                                <button type="button" id="camera-test" class="btn btn-outline">Turn camera on</button>
+                                <button type="button" id="camera-skip" class="btn btn-link" aria-label="Skip the camera check">Skip</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <div class="join-bar">
+                    <p id="join-note" class="note"></p>
+                    <button type="button" id="join-button" class="btn btn-primary">Join interview</button>
+                </div>
+            </div>
+
+            <div id="question-panel" class="panel question-panel">
+                <p id="plan-note" class="plan-note"></p>
+                <p id="follow-up-label" class="follow-up-label"></p>
+                <h2 id="question-text" class="question-text">Loading your interview…</h2>
+                <p id="parent-question" class="parent-question"></p>
+                <details id="submitted" class="submitted" open hidden>
+                    <summary>Your code</summary>
+                    <pre id="submitted-code" tabindex="0"></pre>
+                </details>
+                <div id="problem" class="problem" hidden></div>
+                <p id="hint-text" class="hint-text" role="status"></p>
+            </div>
+
+            <section id="code-panel" class="panel code-panel" aria-label="Your code" hidden>
+                <div class="code-bar">
+                    <label for="language">Language</label>
+                    <select id="language"></select>
+                </div>
+                <textarea id="code" class="code-box" aria-label="Code editor" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+                <p id="editor-note" class="note" hidden>Tab indents. To leave the editor with the keyboard, press Esc and then Tab. Ctrl+Enter runs your code.</p>
+                <div class="answer-actions" id="code-actions">
+                    <button type="button" id="run-code" class="btn btn-outline">Run tests</button>
+                </div>
+                <p id="run-status" class="run-status" role="status"></p>
+                <div id="results"></div>
+                <p class="note">Java, C, C++ and C# code is sent to an outside service to run. Other code runs only in your browser. When you submit, it is saved with your answers and sent to Google Gemini for review. <a href="{% url 'privacy' %}#coding-round" target="_blank" rel="noopener">Privacy policy</a></p>
+            </section>
+
+            <form id="answer-panel" class="panel answer-panel" hidden>
+                <label for="text-answer">Your answer</label>
+                <textarea id="text-answer" maxlength="5000" placeholder="Speak or type your answer. You can edit the text before you submit."></textarea>
+                <p id="live-transcript" class="live-transcript" aria-hidden="true"></p>
+                <p id="mic-status" class="note" role="status"></p>
+                <div id="recording" class="recording" hidden>
+                    <audio id="recording-audio" controls aria-label="Your recorded answer"></audio>
+                    <button type="button" id="discard-recording" class="btn btn-icon btn-quiet" aria-label="Discard recording" title="Discard recording"><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg></button>
+                </div>
+                <div class="answer-actions" id="answer-actions">
+                    <button type="button" id="mic-button" class="btn btn-icon btn-mic" aria-label="Start speaking" title="Start speaking"><svg class="icon" aria-hidden="true"><use href="#icon-mic"/></svg></button>
+                    <button type="button" id="hint-button" class="btn btn-outline" hidden>Get a hint</button>
+                    <button type="submit" form="answer-panel" id="submit-button" class="btn btn-primary">Submit answer</button>
+                </div>
+            </form>
+
+            <div id="error" class="error" role="alert" hidden>
+                <p id="error-text"></p>
+                <button type="button" id="retry-load" class="btn btn-outline" hidden>Try again</button>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="end-dialog" class="dialog" aria-labelledby="end-title" aria-describedby="end-text">
+        <h2 id="end-title">End the interview?</h2>
+        <p id="end-text"></p>
+        <div class="dialog-actions">
+            <button type="button" id="end-cancel" class="btn btn-primary">Continue interview</button>
+            <button type="button" id="end-confirm" class="btn btn-danger-outline">End and see report</button>
+        </div>
+    </dialog>
+
+    <div id="announcer" class="sr-only" aria-live="polite"></div>
+    <noscript><p class="noscript">The interview needs JavaScript. Please turn it on and reload the page.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{% extends 'site/base.html' %}
+{% load static %}
+{% block title %}About - InterviewAI{% endblock %}
+{% block description %}InterviewAI is made by Sutradhar in Kathmandu, Nepal. We help people practise for IT job interviews.{% endblock %}
+{% block content %}
+<section class="page-top">
+    <div class="wrap">
+        <h1>Good practice should be open to everyone</h1>
+        <p>InterviewAI helps people prepare for IT job interviews, wherever they live and whoever they know.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap contact">
+        <dl class="details" style="align-self: start">
+            <div><dt>Company</dt><dd>Sutradhar</dd></div>
+            <div><dt>Product</dt><dd>InterviewAI</dd></div>
+            <div><dt>What we do</dt><dd>AI practice interviews for IT jobs</dd></div>
+            <div><dt>Office</dt><dd>Maitidevi, Kathmandu, Nepal</dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:interviewaitest@gmail.com">interviewaitest@gmail.com</a></dd></div>
+        </dl>
+        <div class="prose">
+            <h2>About Sutradhar</h2>
+            <p>Sutradhar is the company behind InterviewAI. We are based in Kathmandu, Nepal, and build tools that help people show what they can do at work.</p>
+            <p>InterviewAI began as a university project with a simple question: why do so many capable people fail interviews? Often they know the subject, but have never practised explaining it under time pressure.</p>
+            <h2>Our mission</h2>
+            <p>A personal interview coach is expensive, and friends rarely give honest feedback. We want anyone with a browser to be able to practise a full interview, make mistakes in private, and walk into the real one prepared.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section white">
+    <div class="wrap">
+        <h2>What we stand for</h2>
+        <div class="columns">
+            <div><h3>Honest feedback</h3><p>A weak answer gets a low score and a clear reason. Praise that isn't earned doesn't help you get the job.</p></div>
+            <div><h3>Real interview structure</h3><p>Our rounds follow the way IT companies interview, from the introduction to your own questions at the end.</p></div>
+            <div><h3>Privacy first</h3><p>Your camera picture never leaves your device, and we save the text of your answers, not the recording. <a href="{% url 'privacy' %}">Read the privacy policy</a></p></div>
+            <div><h3>Practice, not selection</h3><p>InterviewAI is for learning. Its scores come from AI and should never be used to hire or reject someone.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap pair">
+        <div>
+            <h2>What we make</h2>
+            <p>InterviewAI runs a complete practice interview in your browser. It covers seven IT roles and four levels, includes a coding round, and ends with a detailed report.</p>
+            <p><a href="{% url 'guide' %}">See how it works</a></p>
+        </div>
+        <figure class="shot"><img src="{% static 'images/guide/room.webp' %}" width="1680" height="1080" loading="lazy" alt="The InterviewAI interview room"></figure>
+    </div>
+</section>
+{% endblock %}

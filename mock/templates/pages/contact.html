@@ -1,0 +1,67 @@
+{% extends 'site/base.html' %}
+{% load static %}
+{% block title %}Contact - InterviewAI{% endblock %}
+{% block description %}Contact the InterviewAI team in Kathmandu, Nepal by email, phone or message.{% endblock %}
+{% block content %}
+<section class="page-top">
+    <div class="wrap">
+        <h1>Contact us</h1>
+        <p>Questions, problems or ideas: we read every message.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="wrap contact">
+        <div>
+            <dl class="details">
+                <div><dt>Email</dt><dd><a href="mailto:interviewaitest@gmail.com">interviewaitest@gmail.com</a></dd></div>
+                <div><dt>Phone (Monday to Friday, 9am to 5pm Nepal time)</dt><dd><a href="tel:+9779841871781">+977 984-1871781</a></dd></div>
+                <div><dt>Office (by appointment)</dt><dd>Maitidevi, Kathmandu, Nepal</dd></div>
+            </dl>
+            <iframe class="map" src="https://maps.google.com/maps?q=Maitidevi%2C%20Kathmandu&z=15&output=embed" loading="lazy" title="Map of Maitidevi, Kathmandu"></iframe>
+        </div>
+        <div>
+            <h2 id="form-title">Send a message</h2>
+            <form id="contactForm" aria-labelledby="form-title" style="margin-top: 1.4rem" novalidate>
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" maxlength="255" autocomplete="name" required aria-describedby="name-error">
+                    <span class="error-message" id="name-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+                    <span class="error-message" id="email-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="topic">Topic</label>
+                    <select id="topic" name="topic" required aria-describedby="topic-error">
+                        <option value="" disabled selected>Select a topic</option>
+                        <option value="general">General question</option>
+                        <option value="support">Technical problem</option>
+                        <option value="feedback">Feedback</option>
+                        <option value="partnership">Working together</option>
+                    </select>
+                    <span class="error-message" id="topic-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" maxlength="5000" required aria-describedby="message-error"></textarea>
+                    <span class="error-message" id="message-error"></span>
+                </div>
+                <div class="form-group">
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="privacy" name="privacy" required aria-describedby="privacy-error">
+                        <label for="privacy">I agree to the <a href="{% url 'privacy' %}">privacy policy</a></label>
+                    </div>
+                    <span class="error-message" id="privacy-error"></span>
+                </div>
+                <button type="submit" class="button">Send message</button>
+                <div id="formStatus" class="form-status" role="alert"></div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block last %}{% endblock %}
+{% block scripts %}<script src="{% static 'contact/contact.js' %}"></script>{% endblock %}

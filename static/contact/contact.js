@@ -57,6 +57,8 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             let isValid = true;
+            formStatus.className = 'form-status';
+            formStatus.textContent = '';
 
             // Reset error messages
             document.querySelectorAll('.form-group').forEach((group) => {

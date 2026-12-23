@@ -1,0 +1,102 @@
+{% extends 'site/base.html' %}
+{% load static %}
+{% block title %}How it works - InterviewAI{% endblock %}
+{% block description %}See each step of an InterviewAI practice interview: setup, device check, questions, coding round and report.{% endblock %}
+{% block content %}
+<section class="page-top">
+    <div class="wrap">
+        <h1>How it works</h1>
+        <p>Set up an interview in a minute, answer as you would in real life, and read your report as soon as you finish.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="pair" id="setup">
+            <div>
+                <span class="step-number">1</span>
+                <h2>Choose your interview</h2>
+                <p>Tell us the job you want. The questions are written for your role, level and topic, so every interview is different.</p>
+                <ul class="ticks">
+                    <li>Technical, behavioural, system design or full loop</li>
+                    <li>Quick, standard or extended length</li>
+                    <li>Priya or Aarav as your interviewer</li>
+                </ul>
+            </div>
+            <figure class="shot"><img src="{% static 'images/guide/setup.webp' %}" width="1680" height="1080" alt="The setup form with a backend role, junior level and standard length chosen"></figure>
+        </div>
+        <div class="pair" id="check">
+            <div>
+                <span class="step-number">2</span>
+                <h2>Check your microphone and camera</h2>
+                <p>Test your sound before you begin. Both are optional: you can type every answer and keep the camera off.</p>
+                <p>Only you see your camera picture. It is never recorded or uploaded.</p>
+            </div>
+            <figure class="shot"><img src="{% static 'images/guide/check.webp' %}" width="1680" height="1080" loading="lazy" alt="The device check before the interview starts"></figure>
+        </div>
+        <div class="pair" id="answer">
+            <div>
+                <span class="step-number">3</span>
+                <h2>Answer like in a real interview</h2>
+                <p>The interviewer reads each question aloud and waits for your answer. If something is unclear or interesting, expect a follow-up.</p>
+                <ul class="ticks">
+                    <li>Speak and see your words as text, or type</li>
+                    <li>Edit your answer before you submit it</li>
+                    <li>Stuck? A hint costs 5 points</li>
+                </ul>
+            </div>
+            <figure class="shot"><img src="{% static 'images/guide/room.webp' %}" width="1680" height="1080" loading="lazy" alt="The interview room with the interviewer, a question, the timer and the answer box"></figure>
+        </div>
+        <div class="pair" id="coding">
+            <div>
+                <span class="step-number">4</span>
+                <h2>Solve the coding task</h2>
+                <p>Standard and extended technical interviews include one problem with a 20-minute limit. DevOps interviews skip it.</p>
+                <ul class="ticks">
+                    <li>Python, JavaScript, Java, C, C++, C# or PHP, and SQL for database tasks</li>
+                    <li>Run the example tests as often as you like</li>
+                    <li>Hidden tests check the edge cases when you submit</li>
+                </ul>
+            </div>
+            <figure class="shot"><img src="{% static 'images/guide/coding.webp' %}" width="1680" height="1080" loading="lazy" alt="The coding round with a task, a code editor and passed tests"></figure>
+        </div>
+        <div class="pair" id="report">
+            <div>
+                <span class="step-number">5</span>
+                <h2>Read your report</h2>
+                <p>See the verdict, the score of each round and skill, and feedback on every answer. You also get a short plan for what to practise next.</p>
+                <p>Log in to keep your reports and see your progress. You can download each one as a PDF.</p>
+            </div>
+            <figure class="shot"><img src="{% static 'images/guide/report.webp' %}" width="1680" height="1080" loading="lazy" alt="An example report with a verdict, round scores and skill scores"><figcaption>Example report with sample answers.</figcaption></figure>
+        </div>
+    </div>
+</section>
+
+<section class="section white">
+    <div class="wrap">
+        <h2>How long does it take?</h2>
+        <p class="lead">Follow-ups and time are the most you can get. Follow-ups take extra time, and you can always finish sooner.</p>
+        <div class="table-box">
+            <table>
+                <thead><tr><th>Length</th><th>Questions</th><th>Follow-ups</th><th>Time</th></tr></thead>
+                <tbody>
+                    <tr><th>Quick</th><td>5</td><td>2</td><td>11–18 min</td></tr>
+                    <tr><th>Standard</th><td>8–10</td><td>5</td><td>23–41 min</td></tr>
+                    <tr><th>Extended</th><td>12–14</td><td>8</td><td>33–53 min</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <h2>Get the most out of it</h2>
+        <div class="columns three">
+            <div><h3>Use Chrome or Edge to speak</h3><p>They show your words as text while you talk. In other browsers, your recording is turned into text afterwards.</p></div>
+            <div><h3>Use a computer for coding</h3><p>Everything works on a phone too, but writing code is much easier with a real keyboard.</p></div>
+            <div><h3>Fix one thing at a time</h3><p>Pick one point from your report and practise it next time. <a href="{% url 'blog' %}">Read our interview tips</a></p></div>
+        </div>
+    </div>
+</section>
+{% endblock %}

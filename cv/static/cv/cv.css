@@ -1,0 +1,33 @@
+/* CV box on the setup form */
+.cv-box {
+    grid-column: 1 / -1; min-width: 0; scroll-margin-top: 100px; padding: 1.25rem; margin-bottom: 1rem;
+    border: 1px solid #e8bfa9; border-radius: 0.75rem; background: #fdf6f0;
+}
+.cv-box h2 { margin: 0 0 0.35rem; font-size: 1.1rem; }
+.cv-box h2 i { color: #b4451f; }
+.cv-box h3 { margin: 0.5rem 0 0.25rem; font-size: 1rem; outline: none; }
+.cv-help, .cv-privacy { margin: 0 0 0.9rem; color: #5c4a41; font-size: 0.9rem; line-height: 1.5; }
+.cv-privacy { font-size: 0.82rem; }
+.cv-privacy a { color: #8f3516; }
+.cv-field { margin-bottom: 0.9rem; }
+.cv-field textarea { resize: vertical; }
+.cv-field summary { cursor: pointer; color: #8f3516; font-weight: 500; font-size: 0.95rem; margin-bottom: 0.4rem; }
+.cv-box .btn { min-height: 44px; }
+.cv-box .btn:disabled { opacity: 0.6; cursor: default; }
+.cv-status { min-height: 1.5em; margin: 0.5rem 0; font-size: 0.92rem; color: #0b5a40; }
+.cv-status.error { color: #b91c1c; }
+.cv-advert { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid #ecd5c6; }
+
+/* CV part of the report */
+.cv-report { margin-top: 1.5rem; }
+.cv-report h3 { margin: 1rem 0 0.4rem; font-size: 1rem; }
+.cv-results { list-style: none; margin: 0.5rem 0; padding: 0; }
+.cv-results li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; padding: 0.55rem 0; border-bottom: 1px solid #eadcd1; font-size: 0.92rem; }
+.cv-results span { min-width: 0; overflow-wrap: anywhere; }
+.cv-good { color: #0b5a40; }
+.cv-partly { color: #78350f; }
+.cv-weak { color: #991b1b; }
+.cv-none { color: #5c4a41; }
+.cv-report details { margin-top: 0.75rem; font-size: 0.9rem; }
+.cv-report summary { cursor: pointer; color: #8f3516; font-weight: 500; }
+.cv-report details p { margin-top: 0.4rem; color: #5c4a41; overflow-wrap: anywhere; }

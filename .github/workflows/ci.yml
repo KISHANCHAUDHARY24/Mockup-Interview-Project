@@ -31,7 +31,7 @@ jobs:
         run: python manage.py makemigrations --check --dry-run
 
       - name: Run tests
-        run: python manage.py test mock
+        run: python manage.py test mock cv
 
   docker:
     needs: test

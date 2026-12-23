@@ -1,0 +1,65 @@
+{% extends 'site/base.html' %}
+{% load static %}
+{% block title %}Terms of service - InterviewAI{% endblock %}
+{% block description %}The terms for using InterviewAI.{% endblock %}
+{% block content %}
+<section class="page-top">
+    <div class="wrap">
+        <h1>Terms of service</h1>
+        <p>Last updated: December 23, 2026</p>
+    </div>
+</section>
+<section class="section">
+    <div class="wrap long">
+        <nav class="contents" aria-label="Sections">
+            <strong>On this page</strong>
+            <ul>
+                <li><a href="#acceptance">Acceptance of Terms</a></li>
+                <li><a href="#use-of-services">Use of Services</a></li>
+                <li><a href="#account-responsibilities">Account Responsibilities</a></li>
+                <li><a href="#intellectual-property">Intellectual Property</a></li>
+                <li><a href="#termination">Termination</a></li>
+                <li><a href="#limitation-of-liability">Limitation of Liability</a></li>
+                <li><a href="#changes">Changes to Terms</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="text">
+            <section id="acceptance">
+                <h2>1. Acceptance of Terms</h2>
+                <p>By accessing or using InterviewAI’s platform, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, you must not use our services.</p>
+            </section>
+            <section id="use-of-services">
+                <h2>2. Use of Services</h2>
+                <p>InterviewAI is designed for personal, non-commercial use to assist with job interview preparation. You agree not to misuse the platform, including but not limited to attempting unauthorized access, disrupting functionality, or violating any applicable laws or regulations.</p>
+            </section>
+            <section id="account-responsibilities">
+                <h2>3. Account Responsibilities</h2>
+                <p>You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account. Please notify us immediately at <a href="mailto:interviewaitest@gmail.com">interviewaitest@gmail.com</a> if you suspect any unauthorized use of your account.</p>
+            </section>
+            <section id="intellectual-property">
+                <h2>4. Intellectual Property</h2>
+                <p>All content on the InterviewAI platform, including text, graphics, software, and AI-generated materials, is the property of InterviewAI or its licensors and is protected by intellectual property laws. You may not reproduce, distribute, or modify any content without prior written permission from InterviewAI.</p>
+            </section>
+            <section id="termination">
+                <h2>5. Termination</h2>
+                <p>InterviewAI reserves the right to suspend or terminate your account at our sole discretion, with or without notice, for reasons including but not limited to violations of these terms, misuse of the platform, or compliance with legal requirements.</p>
+            </section>
+            <section id="limitation-of-liability">
+                <h2>6. Limitation of Liability</h2>
+                <p>InterviewAI is a practice tool. Its questions, scores and feedback are written by AI and can contain mistakes. They are not a hiring decision, and we do not promise that you will get a job.</p>
+                <p>InterviewAI is provided on an “as is” and “as available” basis without warranties of any kind. We shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of the platform or inability to access it.</p>
+            </section>
+            <section id="changes">
+                <h2>7. Changes to Terms</h2>
+                <p>We may update these Terms of Service from time to time. Any changes will be posted on this page, and your continued use of InterviewAI after such changes constitutes your acceptance of the revised terms. Please review this page periodically for updates.</p>
+            </section>
+            <section id="contact">
+                <h2>8. Contact Us</h2>
+                <p>If you have a question about these terms, use <a href="{% url 'contact' %}">our contact page</a> or write to <a href="mailto:interviewaitest@gmail.com">interviewaitest@gmail.com</a>.</p>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block last %}{% endblock %}

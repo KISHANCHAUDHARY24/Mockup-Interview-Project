@@ -1,0 +1,133 @@
+{% extends 'site/base.html' %}
+{% load static %}
+{% block title %}FAQ - InterviewAI{% endblock %}
+{% block description %}Answers about InterviewAI: cost, interview types, the coding round, scoring, browsers and privacy.{% endblock %}
+{% block content %}
+<section class="page-top">
+    <div class="wrap">
+        <h1>Frequently asked questions</h1>
+        <p>Can't find your answer? <a href="{% url 'contact' %}">Write to us</a></p>
+    </div>
+</section>
+<section class="section">
+    <div class="wrap long">
+        <nav class="contents" aria-label="Topics">
+            <strong>On this page</strong>
+            <ul>
+                <li><a href="#general">General</a></li>
+                <li><a href="#the-interview">The interview</a></li>
+                <li><a href="#scores-and-feedback">Scores and feedback</a></li>
+                <li><a href="#technical">Technical</a></li>
+                <li><a href="#privacy">Privacy</a></li>
+            </ul>
+        </nav>
+        <div class="text">
+            <section id="general">
+                <h2>General</h2>
+                <div class="questions">
+                    <details>
+                        <summary>What is InterviewAI?</summary>
+                        <p>A free website where you practise IT job interviews with an AI interviewer. You answer by speaking or typing, and get a score and feedback for each answer.</p>
+                    </details>
+                    <details>
+                        <summary>Who is it for?</summary>
+                        <p>Anyone preparing for an IT job, from students looking for a first internship to senior engineers. There are question sets for frontend, backend, full-stack, data and machine learning, DevOps, QA and mobile roles.</p>
+                    </details>
+                    <details>
+                        <summary>Is it free?</summary>
+                        <p>Yes. There are no paid plans, and we never ask for card details.</p>
+                    </details>
+                    <details>
+                        <summary>Do I need an account?</summary>
+                        <p>Not for your first interview. After that, you need a free account. It also saves your reports, so you can follow your progress.</p>
+                    </details>
+                </div>
+            </section>
+            <section id="the-interview">
+                <h2>The interview</h2>
+                <div class="questions">
+                    <details>
+                        <summary>Which interviews can I practise?</summary>
+                        <p>Technical, behavioural (HR), system design, and a full loop that mixes them. System design is for mid and senior levels. If you choose it at a lower level, you get a technical interview.</p>
+                    </details>
+                    <details>
+                        <summary>How long is an interview?</summary>
+                        <p>You choose. Quick has 5 questions, standard has 8 to 10, and extended has 12 to 14, plus follow-ups. The setup form shows the longest time for your choice.</p>
+                    </details>
+                    <details>
+                        <summary>How does the coding round work?</summary>
+                        <p>You get one problem and 20 minutes. You write Python, JavaScript, Java, C, C++, C# or PHP in the browser and run tests before you submit. Database tasks use SQL. It is part of standard and extended technical and full loop interviews, except for DevOps.</p>
+                    </details>
+                    <details>
+                        <summary>Can I practise for a certain company?</summary>
+                        <p>You can enter a company name, and the questions take it into account. They are written by AI and are not real questions from that company.</p>
+                    </details>
+                    <details>
+                        <summary>Can the interview use my CV?</summary>
+                        <p>Yes. Add your CV as a PDF or paste its text when you set up the interview, and check what we found. About half of the questions will then be about your own skills and projects, and the report shows which of them you explained well. You can also paste a job advert. We don't keep your CV. <a href="{% url 'privacy' %}#your-cv">Read more</a>.</p>
+                    </details>
+                    <details>
+                        <summary>What if I get stuck?</summary>
+                        <p>Ask for a hint. It lowers the score of that question by 5 points. You can also move on without answering.</p>
+                    </details>
+                </div>
+            </section>
+            <section id="scores-and-feedback">
+                <h2>Scores and feedback</h2>
+                <div class="questions">
+                    <details>
+                        <summary>How are my answers scored?</summary>
+                        <p>Google Gemini reviews each answer against what is expected at your level. In the coding round, tests count for 60% and the code review for 40%.</p>
+                    </details>
+                    <details>
+                        <summary>How reliable is the verdict?</summary>
+                        <p>Use it as a guide for practice. It comes from AI, which can make mistakes, and it is not a hiring decision. The reasons and tips matter more than the exact number.</p>
+                    </details>
+                    <details>
+                        <summary>Can I keep my report?</summary>
+                        <p>Yes. Download it as a PDF, or log in to keep it in your profile.</p>
+                    </details>
+                </div>
+            </section>
+            <section id="technical">
+                <h2>Technical</h2>
+                <div class="questions">
+                    <details>
+                        <summary>Which browser should I use?</summary>
+                        <p>Any current browser works for typed answers. For spoken answers we recommend Chrome or Edge, because they show your words as text while you talk.</p>
+                    </details>
+                    <details>
+                        <summary>Can I use my phone?</summary>
+                        <p>Yes. For the coding round, a computer with a keyboard is much easier.</p>
+                    </details>
+                    <details>
+                        <summary>Do I need a microphone or camera?</summary>
+                        <p>No, both are optional. You can type every answer.</p>
+                    </details>
+                    <details>
+                        <summary>Why does Python take a moment to load?</summary>
+                        <p>The first time, your browser downloads the tools it needs to run Python on your own device. You can read the task and write code while it loads.</p>
+                    </details>
+                </div>
+            </section>
+            <section id="privacy">
+                <h2>Privacy</h2>
+                <div class="questions">
+                    <details>
+                        <summary>Is my camera recorded?</summary>
+                        <p>No. Only you see the picture. It is never recorded, uploaded or analysed.</p>
+                    </details>
+                    <details>
+                        <summary>What happens to my answers?</summary>
+                        <p>They are sent to Google Gemini for review. If you are logged in, the text and your report are saved in your account. The <a href="{% url 'privacy' %}">privacy policy</a> explains the details.</p>
+                    </details>
+                    <details>
+                        <summary>How do I delete my data?</summary>
+                        <p>Open your profile, choose Account Settings, and press "Delete my account". Your profile, photo and interviews are deleted at once.</p>
+                    </details>
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

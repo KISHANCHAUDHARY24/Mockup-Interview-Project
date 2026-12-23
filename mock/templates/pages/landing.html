@@ -1,0 +1,67 @@
+{% extends 'site/base.html' %}
+{% load static %}
+{% block title %}InterviewAI: practise your IT job interview{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="wrap">
+        <h1>Walk into your next interview ready</h1>
+        <p>Practise with an AI interviewer who asks real IT questions, listens to your answers, and shows you what to improve.</p>
+        <div class="buttons">
+            <a class="button" href="{% url 'interview_form' %}">Start an interview</a>
+            <a class="button plain" href="{% url 'guide' %}">See how it works</a>
+        </div>
+        <p class="small">Free to use. Your first interview needs no account.</p>
+        <figure class="hero-window"><img src="{% static 'images/guide/room.webp' %}" width="1680" height="1080" alt="The interview room: the interviewer Priya next to a question, with controls to speak or type the answer"></figure>
+    </div>
+</section>
+
+<section class="section white" style="padding-block: 0; border-top: 0">
+    <dl class="wrap facts">
+        <div><dt>IT roles, from frontend to DevOps</dt><dd>7</dd></div>
+        <div><dt>interview types</dt><dd>4</dd></div>
+        <div><dt>levels, from fresher to senior</dt><dd>4</dd></div>
+        <div><dt>coding problems of our own</dt><dd>24</dd></div>
+    </dl>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="pair">
+            <div>
+                <h2>Built like a real interview</h2>
+                <p>You go through the same rounds as at an IT company: introduction, warm-up, technical questions, problem solving, coding and behavioural questions.</p>
+                <ul class="ticks">
+                    <li>Questions fit your role, level and topic</li>
+                    <li>Follow-ups react to what you just said</li>
+                    <li>Speak or type, whichever you prefer</li>
+                </ul>
+            </div>
+            <figure class="shot"><img src="{% static 'images/guide/setup.webp' %}" width="1680" height="1080" loading="lazy" alt="The setup form, with role, level, interview type and length"></figure>
+        </div>
+        <div class="pair">
+            <div>
+                <h2>Solve a real coding task</h2>
+                <p>Technical interviews include one problem with 20 minutes on the clock. Write Python, JavaScript, Java, C, C++, C#, PHP or SQL, run the tests, and get your code reviewed.</p>
+                <ul class="ticks">
+                    <li>See which tests pass before you submit</li>
+                    <li>Get a review of edge cases and complexity</li>
+                    <li>Your code runs only in your own browser</li>
+                </ul>
+            </div>
+            <figure class="shot"><img src="{% static 'images/guide/coding.webp' %}" width="1680" height="1080" loading="lazy" alt="The coding round: the task on the left, the code editor and test results on the right"></figure>
+        </div>
+        <div class="pair">
+            <div>
+                <h2>Know what to improve</h2>
+                <p>You get a verdict like a hiring team would give, with the reasons behind it and a plan for what to practise next.</p>
+                <ul class="ticks">
+                    <li>A score for every round and skill</li>
+                    <li>Feedback on each answer</li>
+                    <li>A PDF to keep</li>
+                </ul>
+            </div>
+            <figure class="shot"><img src="{% static 'images/guide/report.webp' %}" width="1680" height="1080" loading="lazy" alt="An example report with a verdict, round scores and skill scores"></figure>
+        </div>
+    </div>
+</section>
+{% endblock %}

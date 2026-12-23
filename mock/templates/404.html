@@ -1,0 +1,12 @@
+{% extends 'site/base.html' %}
+{% block title %}Page not found - InterviewAI{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="wrap">
+        <h1>We can't find this page</h1>
+        <p class="lead">The link may be old or have a typing mistake.</p>
+        <div class="buttons"><a class="button" href="{% url 'landing' %}">Go to the home page</a></div>
+    </div>
+</section>
+{% endblock %}
+{% block last %}{% endblock %}

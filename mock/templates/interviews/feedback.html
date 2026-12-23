@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Feedback - InterviewAI</title>
+    <meta name="description" content="Review your mock interview performance with personalized feedback from InterviewAI.">
+    <meta name="author" content="InterviewAI">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="{% static 'images/favicon-warm.ico' %}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'feedback/feedback.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="{% static 'site/theme.css' %}">
+    {% if report.cv %}<link rel="stylesheet" href="{% static 'cv/cv.css' %}">{% endif %}
+</head>
+<body>
+{% include 'site/nav.html' %}
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Your Interview Feedback</h1>
+                <div class="buttons">
+                    <a href="{% url 'interview_form' %}" class="btn btn-primary">New Interview</a>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'profile' %}" class="btn btn-outline" id="save-profile">{% if saved %}Saved · View in Profile{% else %}View Profile{% endif %}</a>
+                    {% else %}
+                    <a href="{% url 'signup' %}?next={% url 'feedback' %}" class="btn btn-outline" id="save-profile">Sign up to save results</a>
+                    {% endif %}
+                    {% if report %}<button class="btn btn-outline" id="download-feedback">Download PDF</button>{% endif %}
+                </div>
+            </div>
+
+            {% if report and not user.is_authenticated %}
+            <p class="guest-note">This was your one interview without an account. <a href="{% url 'signup' %}?next={% url 'feedback' %}">Create a free account</a> or <a href="{% url 'login' %}?next={% url 'feedback' %}">log in</a> to keep this report and practise more.</p>
+            {% endif %}
+            {% if not report %}
+            <div class="content">
+                <p>No feedback yet. Answer at least one interview question to get a report.</p>
+            </div>
+            {% else %}
+            <div class="tabs">
+                <button class="tab active" data-tab="overview">Overview</button>
+                <button class="tab" data-tab="question-details">Question Details</button>
+            </div>
+
+            <div id="overview" class="content">
+                <section class="verdict-card" aria-label="Verdict">
+                    <div class="verdict-score">
+                        <svg viewBox="0 0 36 36" class="score-circle-svg" role="img" aria-labelledby="score-text score-label">
+                            <path class="score-circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="score-circle-fill" id="score-circle-fill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <text x="18" y="18" class="score-text" id="score-text">0%</text>
+                        </svg>
+                        <p id="score-label">Overall Score</p>
+                    </div>
+                    <div class="verdict-text">
+                        <p class="muted">{{ report.length }} interview</p>
+                        <h2>Verdict: <span id="verdict-badge" class="verdict-badge"></span></h2>
+                        <p id="committee-summary"></p>
+                        <p id="verdict-reason" class="muted"></p>
+                        <p class="disclaimer">Practice result from AI, not a real hiring decision.</p>
+                    </div>
+                    <div class="communication">
+                        <h2>How You Answered</h2>
+                        <div class="radar-box">
+                            <canvas id="radarChart" role="img" aria-label="Radar chart of the five answer criteria; the same numbers are under View Details"></canvas>
+                        </div>
+                        <div id="radarChartError" class="chart-error" style="display: none;">
+                            Failed to load the performance chart.
+                        </div>
+                        <button class="btn btn-outline toggle-breakdown" aria-expanded="false" aria-controls="performance-breakdown">View Details</button>
+                        <div class="performance-breakdown" id="performance-breakdown">
+                            <ul class="breakdown-list" id="breakdown-list"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="report-grid">
+                    <section>
+                        <h2>Round Scores</h2>
+                        <div id="round-scores"></div>
+                    </section>
+                    <section>
+                        <h2>Skill Scores</h2>
+                        <div id="skill-scores"></div>
+                    </section>
+                </div>
+
+                {% if report.cv %}{% include 'cv/report_section.html' with section=report.cv %}{% endif %}
+
+                <div class="performance-summary report-grid">
+                    <section>
+                        <h2>Key Strengths</h2>
+                        <ul id="strengths-list"></ul>
+                    </section>
+                    <section>
+                        <h2>Areas for Improvement</h2>
+                        <ul id="improvements-list"></ul>
+                    </section>
+                </div>
+                <section class="practice-plan">
+                    <h2>Practice Plan</h2>
+                    <ol id="practice-plan"></ol>
+                </section>
+
+            </div>
+
+            <div id="question-details" class="content" style="display: none;">
+                <div class="question-details-container">
+                    <div class="question-summary">
+                        <div class="performance-item">
+                            <div class="score-circle">
+                                <svg viewBox="0 0 36 36" class="score-circle-svg" role="img" aria-labelledby="avg-score-text avg-score-label">
+                                    <path class="score-circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="score-circle-fill" id="avg-score-circle-fill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <text x="18" y="18" class="score-text" id="avg-score-text">0%</text>
+                                </svg>
+                            </div>
+                            <p id="avg-score-label">Average Question Score</p>
+                        </div>
+                        <div class="performance-item">
+                            <canvas id="barChart" class="bar-chart" role="img" aria-label="Bar chart of question scores; the same numbers are in the list"></canvas>
+                            <div id="barChartError" class="chart-error" style="display: none;">
+                                Failed to load the bar chart.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="question-details-list">
+                        <h2>Question Breakdown</h2>
+                        <div id="question-breakdown"></div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+{% include 'site/footer.html' %}
+
+    <button class="back-to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+            <path d="M12 19V5m7 7l-7-7-7 7"></path>
+        </svg>
+    </button>
+
+    {% if report %}
+    {{ report|json_script:"report-data" }}
+    {{ question_rounds|json_script:"question-rounds-data" }}
+    <script>
+        // Report data for feedback.js (json_script is escaped and XSS-safe)
+        const report = JSON.parse(document.getElementById('report-data').textContent);
+        const questionRounds = JSON.parse(document.getElementById('question-rounds-data').textContent);
+    </script>
+    {% endif %}
+    <script src="{% static 'feedback/feedback.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set up your interview - InterviewAI</title>
+    <link rel="icon" href="{% static 'images/favicon-warm.ico' %}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'interview_form/interview_form.css' %}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'site/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'cv/cv.css' %}">
+</head>
+<body>
+    {% include 'site/nav.html' %}
+    <main class="container setup">
+        <div class="header">
+            <h1>Set up your interview</h1>
+            <p class="subtitle">Your questions are written for the job and level you choose.{% if not user.is_authenticated %} You can do one interview without an account.{% endif %}</p>
+        </div>
+        
+        {% if messages %}
+        <div class="messages" role="alert" style="margin-bottom: 16px; color: #b91c1c;">
+            {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+        </div>
+        {% endif %}
+        <form id="interviewForm" method="POST" action="{% url 'interview_form' %}">
+            {% csrf_token %}
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="jobRole"><i class="fas fa-briefcase"></i> Job Role/Position</label>
+                    <input type="text" id="jobRole" name="jobRole" maxlength="100" value="{{ form_data.job_role|default:'' }}" placeholder="e.g., Python Backend Developer" required>
+                </div>
+                <div class="form-group">
+                    <label for="roleTrack"><i class="fas fa-code"></i> Role Track</label>
+                    <div class="select-wrapper">
+                        <select id="roleTrack" name="roleTrack" required>
+                            <option value="">Select Role Track</option>
+                            {% for value, name in role_tracks.items %}<option value="{{ value }}"{% if form_data.role_track == value %} selected{% endif %}>{{ name }}</option>
+                            {% endfor %}
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="industry"><i class="fas fa-building"></i> Industry</label>
+                    <div class="select-wrapper">
+                        <select id="industry" name="industry" required>
+                            <option value="">Select Industry</option>
+                            {% for value, name in industries.items %}<option value="{{ value }}"{% if form_data.industry == value %} selected{% endif %}>{{ name }}</option>
+                            {% endfor %}
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="experienceLevel"><i class="fas fa-star"></i> Experience Level</label>
+                    <div class="select-wrapper">
+                        <select id="experienceLevel" name="experienceLevel" required>
+                            <option value="">Select Experience Level</option>
+                            {% for value, name in levels.items %}<option value="{{ value }}"{% if form_data.experience_level == value %} selected{% endif %}>{{ name }}</option>
+                            {% endfor %}
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="interviewType"><i class="fas fa-users"></i> Interview Type</label>
+                    <div class="select-wrapper">
+                        <select id="interviewType" name="interviewType" required>
+                            <option value="">Select Interview Type</option>
+                            {% for value, name in interview_types.items %}<option value="{{ value }}"{% if form_data.interview_type == value %} selected{% endif %}>{{ name }}</option>
+                            {% endfor %}
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="interviewer"><i class="fas fa-user-tie"></i> Your Interviewer</label>
+                    <div class="select-wrapper">
+                        <select id="interviewer" name="interviewer">
+                            {% for value, name in interviewers.items %}<option value="{{ value }}"{% if form_data.interviewer == value %} selected{% endif %}>{{ name }}</option>
+                            {% endfor %}
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <fieldset class="form-group full-width length-choice">
+                    <legend><i class="fas fa-clock"></i> Interview Length</legend>
+                    <div class="length-options">
+                        {% for value, option in lengths.items %}
+                        <label class="length-option">
+                            <input type="radio" name="interviewLength" value="{{ value }}" required{% if chosen_length == value %} checked{% endif %}>
+                            <span class="length-name">{{ option.name }}</span>
+                            <span class="length-detail" data-length="{{ value }}"></span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    <p class="length-note">The time is the most you get for all answers. You can finish sooner.</p>
+                </fieldset>
+                {% include 'cv/form_section.html' %}
+                <div class="form-group full-width">
+                    <label for="specificSkills"><i class="fas fa-tools"></i> Topics to focus on (Optional)</label>
+                    <input type="text" id="specificSkills" name="specificSkills" maxlength="200" value="{{ form_data.specific_skills|default:'' }}" placeholder="e.g., Django, REST APIs, SQL">
+                </div>
+                <div class="form-group">
+                    <label for="companyName"><i class="fas fa-building"></i> Company Name (Optional)</label>
+                    <input type="text" id="companyName" name="companyName" maxlength="100" value="{{ form_data.company_name|default:'' }}" placeholder="e.g., Google, Amazon">
+                </div>
+                <div class="form-group">
+                    <label for="difficultyLevel"><i class="fas fa-chart-line"></i> Difficulty Level</label>
+                    <div class="select-wrapper">
+                        <select id="difficultyLevel" name="difficultyLevel">
+                            {% for value, name in difficulties.items %}<option value="{{ value }}"{% if form_data.difficulty == value %} selected{% endif %}>{{ name }}</option>
+                            {% endfor %}
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label for="additionalNotes"><i class="fas fa-sticky-note"></i> Additional Notes</label>
+                    <textarea id="additionalNotes" name="additionalNotes" rows="4" maxlength="1000" placeholder="e.g., Stress interview, situational questions">{{ form_data.additional_notes|default:'' }}</textarea>
+                </div>
+                <div class="btn-container">
+                    <a href="{% url 'landing' %}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Home</a>
+                    <button type="submit" class="btn submit-btn">Create my interview</button>
+                </div>
+            </div>
+        </form>
+        
+    </main>
+    
+    {{ length_data|json_script:"length-data" }}
+    <script src="{% static 'site/site.js' %}"></script>
+    <script src="{% static 'interview_form/interview_form.js' %}"></script>
+</body>
+</html>

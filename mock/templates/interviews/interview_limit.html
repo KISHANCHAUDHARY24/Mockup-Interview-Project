@@ -1,0 +1,29 @@
+{% extends 'site/base.html' %}
+{% block title %}{% if user.is_authenticated %}Daily limit reached{% else %}Create a free account{% endif %} - InterviewAI{% endblock %}
+{% block content %}
+<section class="hero limit">
+    <div class="wrap">
+        {% if user.is_authenticated %}
+        <h1>That's all for today</h1>
+        <p>You have started {{ daily_limit }} interview{{ daily_limit|pluralize }} today, which is the daily limit. Please come back tomorrow.</p>
+        <div class="buttons">
+            {% if unfinished %}<a class="button" href="{% url 'interview_start' %}">Continue your interview</a>{% endif %}
+            <a class="button{% if unfinished %} plain{% endif %}" href="{% url 'profile' %}">See your past interviews</a>
+        </div>
+        {% else %}
+        <h1>Create a free account to continue</h1>
+        <p>You have used your one interview without an account. An account is free, lets you do more interviews, and keeps your reports.</p>
+        <div class="buttons">
+            <a class="button" href="{% url 'signup' %}?next={% url 'interview_form' %}">Create a free account</a>
+            <a class="button plain" href="{% url 'login' %}?next={% url 'interview_form' %}">Log in</a>
+        </div>
+        {% if unfinished %}
+        <p class="small"><a href="{% url 'interview_start' %}">Continue your interview</a>: it is not finished yet.</p>
+        {% elif has_report %}
+        <p class="small"><a href="{% url 'feedback' %}">See your last report</a>. It is saved to your account when you log in.</p>
+        {% endif %}
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+{% block last %}{% endblock %}

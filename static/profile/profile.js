@@ -204,15 +204,24 @@ document.addEventListener('DOMContentLoaded', () => {
             const grade = gradeFor(s.overall_score);
             const div = document.createElement('div');
             div.className = 'score-item';
+            const coding = s.coding.map(c => `
+                <details class="score-coding">
+                    <summary>Coding: ${escapeHtml(c.title)} · ${escapeHtml(c.language)} · ${c.passed === null ? 'tests not run' : `${Number(c.passed)} of ${Number(c.total)} tests passed`}</summary>
+                    <p>${escapeHtml(c.description)}</p>
+                    <p>Score: ${c.score === null ? 'not graded' : `${Number(c.score).toFixed(1)}%`}${c.review_score === null ? '' : ` · Review: ${Number(c.review_score)}%`}${c.complexity.time ? ` · Time: ${escapeHtml(c.complexity.time)}` : ''}${c.complexity.space ? ` · Space: ${escapeHtml(c.complexity.space)}` : ''}</p>
+                    <pre>${escapeHtml(c.code || 'No code was written')}</pre>
+                </details>`).join('');
             div.innerHTML = `
                 <div class="score-info">
-                    <div class="score-type">${escapeHtml(s.interview_type)}${s.job_role ? ' · ' + escapeHtml(s.job_role) : ''}</div>
+                    <div class="score-type">${escapeHtml(s.interview_type)} (${escapeHtml(s.length)})${s.job_role ? ' · ' + escapeHtml(s.job_role) : ''}</div>
                     <div class="score-meta">${escapeHtml(s.date)}</div>
+                    ${s.verdict_label ? `<span class="verdict-badge verdict-${escapeHtml(s.verdict)}">${escapeHtml(s.verdict_label)}</span>` : ''}
                 </div>
                 <div class="score-result">
                     <div class="score-value">${Number(s.overall_score).toFixed(1)}%</div>
                     <div class="score-grade ${grade.cls}">${grade.label}</div>
-                </div>`;
+                </div>
+                ${coding}`;
             scoresList.appendChild(div);
         });
 
@@ -237,7 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 data: {
                     labels: ordered.map(s => s.date),
                     datasets: [{ label: 'Overall score', data: ordered.map(s => s.overall_score),
-                                 borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.15)', fill: true, tension: 0.3 }]
+                                 borderColor: '#b4451f', backgroundColor: 'rgba(180, 69, 31,0.12)', fill: true, tension: 0.3 }]
                 },
                 options: { maintainAspectRatio: false, plugins: { legend: { display: false } },
                            scales: { y: { beginAtZero: true, max: 100 } } }
@@ -246,18 +255,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Action buttons
-    const links = { manageSubscriptionBtn: '/pricing/', helpCenterBtn: '/faq/', contactSupportBtn: '/contact/' };
+    const links = { helpCenterBtn: '/faq/', contactSupportBtn: '/contact/' };
     Object.entries(links).forEach(([id, url]) => {
         const btn = document.getElementById(id);
         if (btn) btn.addEventListener('click', (e) => { e.preventDefault(); window.location.href = url; });
     });
-    const viewBillingBtn = document.getElementById('viewBillingBtn');
-    if (viewBillingBtn) {
-        viewBillingBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            showNotification('Billing history feature is coming soon!');
-        });
-    }
+
+    // Delete account
+    const deleteDialog = document.getElementById('deleteDialog');
+    const deleteForm = document.getElementById('deleteForm');
+    const deleteError = document.getElementById('deleteError');
+    const deleteSubmit = document.getElementById('deleteSubmit');
+    document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+        deleteForm.reset();
+        deleteError.textContent = '';
+        deleteDialog.showModal();
+    });
+    document.getElementById('deleteCancel').addEventListener('click', () => deleteDialog.close());
+    deleteForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        deleteError.textContent = '';
+        deleteSubmit.disabled = true;
+        try {
+            const response = await fetch(deleteForm.action, {
+                method: 'POST',
+                headers: { 'X-CSRFToken': csrftoken, 'X-Requested-With': 'XMLHttpRequest' },
+                body: new FormData(deleteForm)
+            });
+            const data = await response.json();
+            if (response.ok) {
+                window.location.href = data.redirect;
+                return;
+            }
+            deleteError.textContent = data.error || 'Your account could not be deleted. Please try again.';
+        } catch (error) {
+            console.error('Error:', error);
+            deleteError.textContent = 'Server error, please try again later.';
+        }
+        deleteSubmit.disabled = false;
+    });
 
     const logoutBtn2 = document.getElementById('logoutBtn2');
     if (logoutBtn2) {

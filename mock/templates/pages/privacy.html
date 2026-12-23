@@ -1,0 +1,134 @@
+{% extends 'site/base.html' %}
+{% load static %}
+{% block title %}Privacy policy - InterviewAI{% endblock %}
+{% block description %}What InterviewAI saves about you, why, and who else receives it.{% endblock %}
+{% block content %}
+<section class="page-top">
+    <div class="wrap">
+        <h1>Privacy policy</h1>
+        <p>Last updated: December 23, 2026</p>
+    </div>
+</section>
+<section class="section">
+    <div class="wrap long">
+        <nav class="contents" aria-label="Sections">
+            <strong>On this page</strong>
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#information-we-collect">Information We Collect</a></li>
+                <li><a href="#how-we-use-information">How We Use Your Information</a></li>
+                <li><a href="#microphone-and-camera">Microphone and Camera</a></li>
+                <li><a href="#your-cv">Your CV</a></li>
+                <li><a href="#coding-round">Coding Round</a></li>
+                <li><a href="#google-sign-in">Sign in with Google</a></li>
+                <li><a href="#data-security">Data Security</a></li>
+                <li><a href="#data-retention">Data Retention</a></li>
+                <li><a href="#your-rights">Your Rights</a></li>
+                <li><a href="#third-party-services">Other Companies We Use</a></li>
+                <li><a href="#cookies">Cookies</a></li>
+                <li><a href="#changes">Changes to This Privacy Policy</a></li>
+            </ul>
+        </nav>
+        <div class="text">
+            <section id="introduction">
+                <h2>Introduction</h2>
+                <p>This policy explains what InterviewAI saves about you, why, and who else receives it. It applies to everyone who uses this website, with or without an account.</p>
+            </section>
+            <section id="information-we-collect">
+                <h2>Information We Collect</h2>
+                <ul>
+                <li><strong>Account:</strong> your name, email address and password. The password is stored only in a scrambled form that nobody can read.</li>
+                <li><strong>Profile:</strong> anything you choose to add, such as a photo, phone number, location, job and bio.</li>
+                <li><strong>Interviews:</strong> your setup choices, questions, answers as text, code, scores and feedback. Without an account they are kept only for your current session. With an account they are saved in your profile.</li>
+                <li><strong>Messages:</strong> what you send us with the contact form.</li>
+                <li><strong>Technical data:</strong> the company that hosts our website may log your IP address and browser type to keep the service running and safe.</li>
+                </ul>
+            </section>
+            <section id="how-we-use-information">
+                <h2>How We Use Your Information</h2>
+                <ul>
+                <li>To write questions for you, review your answers and build your report.</li>
+                <li>To log you in and show your history.</li>
+                <li>To answer your messages and send emails you ask for, such as a password reset.</li>
+                <li>To keep the website safe and fix problems.</li>
+                </ul>
+                <p>We do not sell your data or use it for advertising.</p>
+            </section>
+            <section id="microphone-and-camera">
+                <h2>Microphone and Camera</h2>
+                <p>Both are optional and are used only after you turn them on. You can always type your answers.</p>
+                <ul>
+                <li><strong>Camera:</strong> Only you see your camera preview. It is never recorded, uploaded or analysed.</li>
+                <li><strong>Device check:</strong> The sound from the microphone test before an interview is not sent to our server or saved. Its live text works as described next.</li>
+                <li><strong>Live text:</strong> While you speak, your browser may use its own speech service to turn your voice into text, for example Google's in Chrome.</li>
+                <li><strong>Recordings:</strong> If your browser gives no live text, your recorded answer is sent to our server and turned into text with Google's speech recognition. We save the text, not the recording.</li>
+                <li><strong>Grading:</strong> Your answers and interview details are sent to Google Gemini to write questions, hints and feedback.</li>
+                </ul>
+            </section>
+            <section id="your-cv">
+                <h2>Your CV</h2>
+                <p>Adding a CV or a job advert is optional.</p>
+                <ul>
+                <li><strong>Reading it:</strong> Your CV is sent to Google Gemini, which returns a short summary of your skills, projects, jobs and education. Google may use what it receives to improve its products, so remove anything private first.</li>
+                <li><strong>What we remove:</strong> We ask for a summary without private details, and delete email addresses, links and phone numbers from it. From pasted text we delete them before it is sent. A PDF is sent as it is.</li>
+                <li><strong>What we keep:</strong> We do not save the file, its text, the summary or the job advert. We keep the names of the skills, projects and jobs, and the questions about them, with your interview, because the report shows them. They are deleted with your account.</li>
+                </ul>
+            </section>
+            <section id="coding-round">
+                <h2>Coding Round</h2>
+                <ul>
+                <li><strong>Running code:</strong> Our server never runs your code. Python, JavaScript, PHP and SQL run only in your browser.</li>
+                <li><strong>Java, C, C++ and C#:</strong> Browsers cannot run these languages. When you run or submit such code, your browser sends it, with the tests, to <a href="https://godbolt.org/" target="_blank" rel="noopener">Compiler Explorer</a>, a free outside service, which runs it and returns the result. It sees your IP address and says that it keeps logs for up to 32 days. We do not send your name or your answers, and we ask it not to keep your code for its own checks. Don't put private information in your code, or choose another language.</li>
+                <li><strong>Drafts:</strong> Your unfinished code is kept in this browser tab, so a refresh does not lose it. It is removed when you submit.</li>
+                <li><strong>After you submit:</strong> Your code, its language and the test results are saved with your interview and sent to Google Gemini for review.</li>
+                <li><strong>Outside files:</strong> The editor and the tools for Python, PHP and SQL are loaded from the jsDelivr CDN. Like any website, it sees your IP address, but it does not get your code.</li>
+                </ul>
+            </section>
+            <section id="google-sign-in">
+                <h2>Sign in with Google</h2>
+                <p>If you choose "Continue with Google", Google sends us your name, your email address and your Google account ID. We use them only to create your account and log you in. We never see your Google password, and we cannot read your Gmail, contacts or files.</p>
+            </section>
+            <section id="data-security">
+                <h2>Data Security</h2>
+                <p>We protect your data with encrypted connections (HTTPS), scrambled passwords and limited access. No website can promise perfect security, so please use a password that you use nowhere else.</p>
+            </section>
+            <section id="data-retention">
+                <h2>Data Retention</h2>
+                <p>We keep your account, photo and saved interviews until you delete your account under Profile, Account Settings. They are then deleted at once. Interviews without an account end with your session. We keep contact messages for as long as we need them to help you.</p>
+            </section>
+            <section id="your-rights">
+                <h2>Your Rights</h2>
+                <p>You can ask us to:</p>
+                <ul>
+                <li>show you the data we have about you,</li>
+                <li>correct it,</li>
+                <li>delete it, or</li>
+                <li>send you a copy.</li>
+                </ul>
+                <p>Write to <a href="mailto:interviewaitest@gmail.com">interviewaitest@gmail.com</a> from the email address of your account. This is free.</p>
+            </section>
+            <section id="third-party-services">
+                <h2>Other Companies We Use</h2>
+                <ul>
+                <li><strong>Google Gemini:</strong> receives your interview details, answers, code and, if you add them, your CV and job advert to write questions and feedback.</li>
+                <li><strong>Google speech recognition:</strong> turns recorded answers into text when your browser cannot.</li>
+                <li><strong>Google sign-in, Fonts and Maps:</strong> used when you log in with Google, load our font, or open the map on the contact page.</li>
+                <li><strong>Brevo:</strong> sends our emails, such as password resets, and passes your contact messages to our inbox.</li>
+                <li><strong>Compiler Explorer:</strong> runs your code if you choose Java, C, C++ or C# in the coding round.</li>
+                <li><strong>jsDelivr and cdnjs:</strong> deliver files for charts, icons, PDFs and the code editor.</li>
+                </ul>
+                <p>These companies have their own privacy policies. Like any website you visit, they see your IP address.</p>
+            </section>
+            <section id="cookies">
+                <h2>Cookies</h2>
+                <p>We only use cookies that the website needs: one keeps you logged in and remembers your current interview, and one protects forms against misuse. If you use the website without an account, a third one remembers for a year that you have done your one interview. We have no advertising or tracking cookies.</p>
+            </section>
+            <section id="changes">
+                <h2>Changes to This Privacy Policy</h2>
+                <p>We may update this policy periodically. Changes will be posted here with an updated "Last updated" date. We encourage regular review to stay informed.</p>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block last %}{% endblock %}

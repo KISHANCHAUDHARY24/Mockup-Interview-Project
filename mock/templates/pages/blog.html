@@ -1,0 +1,69 @@
+{% extends 'site/base.html' %}
+{% block title %}Interview tips - InterviewAI{% endblock %}
+{% block description %}Four short guides for IT interviews: behavioural answers, technical questions, coding rounds and your own questions.{% endblock %}
+{% block content %}
+<section class="page-top">
+    <div class="wrap">
+        <h1>Interview tips</h1>
+        <p>Four short guides you can use in your next practice round.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="wrap long">
+        <nav class="contents" aria-label="Guides on this page">
+            <strong>On this page</strong>
+            <ul>
+                <li><a href="#star">Tell a story with STAR</a></li>
+                <li><a href="#technical">Explain technical answers</a></li>
+                <li><a href="#coding">Work through a coding task</a></li>
+                <li><a href="#questions">Ask good questions</a></li>
+            </ul>
+        </nav>
+        <div class="text">
+            <section id="star">
+                <h2>Tell a story with STAR</h2>
+                <p>Questions like "Tell me about a time you disagreed with a teammate" ask for one real event. STAR keeps your answer short and complete:</p>
+                <ul>
+                    <li><strong>Situation:</strong> where you were and what was going on, in a sentence or two.</li>
+                    <li><strong>Task:</strong> what you had to achieve.</li>
+                    <li><strong>Action:</strong> what you did yourself. This is the longest part, so say "I", not "we".</li>
+                    <li><strong>Result:</strong> what changed, with a number if you have one.</li>
+                </ul>
+                <p class="example">"Our release was two days away and login was failing for some users (situation). I had to find out why (task). I compared the logs, found an expired token, and added a check with a test (action). We shipped on time and the error did not come back (result)."</p>
+                <p>Prepare four or five stories. Most behavioural questions can be answered with one of them.</p>
+            </section>
+            <section id="technical">
+                <h2>Explain technical answers</h2>
+                <p>An interviewer wants to know how you think, so a bare definition is not enough. Try this order:</p>
+                <ol>
+                    <li>Answer the question directly in one sentence.</li>
+                    <li>Explain how it works in plain words.</li>
+                    <li>Give an example from something you built.</li>
+                    <li>Name one drawback, or a case where you would choose something else.</li>
+                </ol>
+                <p>If you don't know, say so and reason from what you do know. "I haven't used it, but I would expect it to…" is far better than guessing with confidence.</p>
+            </section>
+            <section id="coding">
+                <h2>Work through a coding task</h2>
+                <ol>
+                    <li><strong>Read the task twice.</strong> Say it in your own words and look at the examples.</li>
+                    <li><strong>List the special cases.</strong> Empty input, one item, duplicates and very large input catch most people out.</li>
+                    <li><strong>Start simple.</strong> A slow solution that works is better than a fast one that doesn't.</li>
+                    <li><strong>Run the tests early.</strong> Fix one failure at a time.</li>
+                    <li><strong>Finish with complexity.</strong> Be ready to say how the time and memory grow with the input.</li>
+                </ol>
+            </section>
+            <section id="questions">
+                <h2>Ask good questions</h2>
+                <p>"Do you have any questions for us?" is part of the interview. Prepare two or three that show you have thought about the job:</p>
+                <ul>
+                    <li>What would you expect from me in the first three months?</li>
+                    <li>How does the team review code and decide what to build?</li>
+                    <li>What is the hardest technical problem you have right now?</li>
+                </ul>
+                <p>Leave salary and holidays for later, unless the interviewer brings them up.</p>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

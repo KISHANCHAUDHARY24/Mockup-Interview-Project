@@ -1,16 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('current-year').textContent = new Date().getFullYear();
-
-    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-    const mobileNav = document.querySelector('.mobile-nav');
-    if (mobileMenuBtn && mobileNav) {
-        mobileMenuBtn.addEventListener('click', () => {
-            const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
-            mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
-            mobileNav.classList.toggle('active');
-        });
-    }
-
     const loginForm = document.getElementById('login-form');
     const emailInput = document.querySelector('#id_email');
     const passwordInput = document.querySelector('#id_password');
@@ -26,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!emailValue) {
             emailError.textContent = 'Email is required';
             isValid = false;
-        } else if (!/^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/.test(emailValue)) {
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailValue)) {
             emailError.textContent = 'Please enter a valid email address';
             isValid = false;
         } else {
@@ -86,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const emailValue = emailInput.value.trim();
         if (!emailValue) {
             emailError.textContent = 'Email is required';
-        } else if (!/^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/.test(emailValue)) {
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailValue)) {
             emailError.textContent = 'Please enter a valid email address';
         } else {
             emailError.textContent = '';
@@ -103,15 +91,6 @@ document.addEventListener('DOMContentLoaded', () => {
             passwordError.textContent = '';
         }
     });
-
-    const togglePassword = document.querySelector('.toggle-password');
-    if (togglePassword) {
-        togglePassword.addEventListener('click', () => {
-            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-            passwordInput.setAttribute('type', type);
-            togglePassword.querySelector('.eye-icon').classList.toggle('visible');
-        });
-    }
 
     const messages = document.querySelectorAll('.messages .alert');
     if (messages.length > 0) {
